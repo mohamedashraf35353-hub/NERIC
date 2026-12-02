@@ -10,7 +10,7 @@
 <meta name="apple-mobile-web-app-title" content="NERIC">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="icon" type="image/png" href="icon-192.png">
-<script src="config.js?v=202611161028"></script>
+<script src="config.js?v=202612021423"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
 <title>NERIC</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -1496,6 +1496,38 @@ table.sk tbody th{text-align:start;position:sticky;inset-inline-start:0;backgrou
 .ni-techs i{transform-origin:50% 100%;animation:niTeam 2.8s ease-in-out infinite}
 @keyframes niTeam{0%,100%{transform:translateY(0) scale(1)}20%{transform:translateY(-3px) scale(1.08)}40%{transform:translateY(0) scale(1)}55%{transform:translateY(-2px)}}
 @media (prefers-reduced-motion:reduce){ .ni i{animation:none!important} }
+/* تسليم المراحل */
+.ni-stages i{transform-origin:50% 90%;animation:niStage 3.2s ease-in-out infinite}
+@keyframes niStage{0%,60%,100%{transform:translateX(0) scale(1)}70%{transform:translateX(-5px) scale(1.08)}82%{transform:translateX(3px) scale(.97)}92%{transform:translateX(0)}}
+.sg-row{margin-bottom:10px;border-inline-start:5px solid var(--line)}
+.sg-row.sg-wait{border-inline-start-color:var(--amber)}.sg-row.sg-late{border-inline-start-color:var(--red)}.sg-row.sg-bad{border-inline-start-color:var(--red)}.sg-row.sg-ok{border-inline-start-color:var(--green)}
+.sg-top{display:flex;flex-wrap:wrap;gap:6px 8px;align-items:center}
+.sg-car{font-size:19px;font-weight:900}
+.sg-n{margin:6px 0 0;color:var(--text)}
+.sg-row .chip,.sg-car-card .chip,.sg-dash .chip{color:var(--text)}
+.sg-row .chip.c-green,.sg-dash .chip.c-green{color:var(--green)}.sg-row .chip.c-red,.sg-dash .chip.c-red{color:var(--red)}.sg-row .chip.c-amber,.sg-dash .chip.c-amber{color:var(--amber)}
+#sgBody .sec-title .btn,.sg-dash .btn,.sg-row .btn{min-height:40px}
+.sg-car-card .sub,.sg-row .m{color:var(--text)}
+.sg-qc{margin-top:8px;padding:8px 10px;border-radius:10px;background:var(--red-l);color:var(--red);font-weight:700;line-height:1.7}
+.sg-row .acts,.sg-acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px;align-items:center}
+.sg-row .acts .btn{min-height:44px}
+.sg-cars{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:12px}
+.sg-car-card{display:block;cursor:pointer;color:inherit;text-decoration:none;transition:transform .15s,box-shadow .15s}
+.sg-car-card:hover{transform:translateY(-3px);box-shadow:0 0 0 1.5px var(--blue)}
+.sg-car-card:active{transform:scale(.98)}
+.sg-dots{display:flex;flex-wrap:wrap;gap:4px;margin-top:8px}
+.sg-d{font-style:normal;width:22px;height:22px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-size:11px;font-weight:800;border:1.5px solid var(--line);color:var(--muted);background:var(--card)}
+.sg-d.sg-ok{background:var(--green);border-color:var(--green);color:#fff}
+.sg-d.sg-wait{background:var(--amber-l);border-color:var(--amber);color:var(--amber)}
+.sg-d.sg-bad{background:var(--red-l);border-color:var(--red);color:var(--text)}
+.sg-d.sg-here{background:var(--blue-l);border-color:var(--blue);color:var(--text)}
+.sg-d.sg-skip{border-style:dashed}
+.sg-badge{display:inline-flex;align-items:center;gap:3px;font-size:11.5px;font-weight:800;padding:2px 8px;border-radius:999px;border:1.5px solid currentColor;background:var(--card);white-space:nowrap}
+.sg-badge.ok{color:var(--green)}.sg-badge.wait{color:var(--amber)}.sg-badge.bad{color:var(--red)}
+.st.testshop{border-style:dashed;cursor:default}
+.ts-wrap{margin-top:14px}
+.sg-dash{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+@media (prefers-reduced-motion:reduce){.sg-car-card{transition:none}}
 
 /* ---------- ملخص اليوم ---------- */
 .ds-hero{display:grid;grid-template-columns:auto 1fr;gap:16px;align-items:center;border-inline-start:5px solid var(--work)}
@@ -1923,7 +1955,7 @@ function navItems(){
   // إضافات نوفمبر
   var iIssue = items.map(function(n){ return n.id; }).indexOf('issue') + 1;
   items.splice(iIssue, 0, { id:'material', t:'الخامات', ic:'📦' }, { id:'safety', t:'السلامة', ic:'⛑️' });
-  items.splice(items.map(function(n){ return n.id; }).indexOf('board') + 1, 0, { id:'cars', t:'تاريخ العربة', ic:'🚃' });
+  items.splice(items.map(function(n){ return n.id; }).indexOf('board') + 1, 0, { id:'stages', t:'تسليم المراحل', ic:'🧾' }, { id:'cars', t:'تاريخ العربة', ic:'🚃' });
   if (canWrite()) items.splice(1, 0, { id:'tasks', t:'المهام اليومية', ic:'📋' }, { id:'meetings', t:'الاجتماعات', ic:'📅' });
   var extra = [];
   if (isMgr()) extra.push({ id:'handover', t:'ملخص اليوم', ic:'📝' });
@@ -2165,7 +2197,8 @@ function carFull(c){ if (!c || !c.car) return ''; return c.carName || carNameOf(
 /** اسم العربة بيتعرض دايمًا من الشمال لليمين علشان الترتيب مايتقلبش جوه الكلام العربي */
 function carTag(c){ var n = carFull(c); return n ? '<bdi dir="ltr" class="carname">' + esc(n) + '</bdi>' : ''; }
 function carByNo(no){ no = normCarNo(no); return (B().cars || []).filter(function(x){ return normCarNo(x.car) === no; })[0]; }
-function onLineCars(){ return (B().cars || []).filter(function(c){ return c.car && c.status !== 'خرجت من الخط'; }).sort(function(a,b){ return String(a.station).localeCompare(String(b.station), 'en', { numeric: true }); }); }
+function carGone(c){ return !!c && (c.status === 'خرجت من الخط' || c.status === 'في Test Shop'); }
+function onLineCars(){ return (B().cars || []).filter(function(c){ return c.car && !carGone(c); }).sort(function(a,b){ return String(a.station).localeCompare(String(b.station), 'en', { numeric: true }); }); }
 function carOptions(){ return onLineCars().map(function(c){ return { v: normCarNo(c.car), t: '\u2066' + carFull(c) + '\u2069' + (c.station ? '  ·  ' + stationLabel(c.station) : '') }; }); }
 var FORM_REC = {};
 function opts(arr){ return (arr || []).map(function(x){ return { v: x, t: x }; }); }
@@ -2578,7 +2611,7 @@ function wireSlotField(entity){
   apply();
 }
 /** التسجيل الجديد على محطة في الخطوط: العربة بتتحط لوحدها من العربة الواقفة في المحطة — ولو مفيش عربة الحفظ بيتقفل */
-function stationCar(code){ return (B().cars || []).filter(function(c){ return c.station === code && c.status !== 'خرجت من الخط'; })[0] || null; }
+function stationCar(code){ return (B().cars || []).filter(function(c){ return c.station === code && !carGone(c); })[0] || null; }
 function wireStationCar(){
   var st = $('f_station'), car = $('f_car'); if (!st || !car) return;
   var box = document.createElement('div'); box.id = 'nocarMsg'; st.closest('.fld').appendChild(box);
@@ -2694,6 +2727,11 @@ function renderDash(d){
     }).join('') + '</div>';
   }
 
+  if (d.stages){
+    var g = d.stages;
+    h += '<div class="card sg-dash"><b>🧾 تسليم المراحل للجودة</b><span class="chip ' + (g.pending ? 'c-amber' : '') + '">مستنية استلام : ' + g.pending + '</span>' + (g.late ? '<span class="chip c-red">متأخرة : ' + g.late + '</span>' : '') +
+      '<span class="chip ' + (g.rejected ? 'c-red' : '') + '">مرفوضة : ' + g.rejected + '</span><span class="chip c-green">اتستلم النهارده : ' + g.receivedToday + '</span>' + (d.testShop ? '<span class="chip">🏁 Test Shop : ' + d.testShop.count + '</span>' : '') + '<span class="sp"></span><button class="btn sm" data-go="stages">افتح الصفحة</button></div>';
+  }
   h += boardHTML(d.board, true, '', '<div class="sec-title lines-title"><h2>لوحة الخطوط — مكان العربات الآن</h2></div>');
 
   if (B().isOwner){
@@ -3231,7 +3269,12 @@ function boardHTML(board, compact, topHTML, midHTML){
     return '<div class="lineblock">' + lineHead + '<div class="stations' + (isLtr ? ' ltr' : '') + '">' + sts.map(function(s){ return stationTile(s, compact); }).join('') + '</div></div>';
   });
   if (hw.length && !hwPlaced) out.unshift('<div class="lineblock"><div class="hw-mob">' + hw.map(function(h){ return hwBlock(h, 1, 1); }).join('') + '</div></div>');
+  out.push(testShopBlock());
   return (topPlaced ? '' : (topHTML || '') + midHTML) + out.join('');
+}
+function testShopBlock(){
+  var cars = (B().cars || []).filter(function(c){ return c.status === 'في Test Shop'; });
+  return '<div class="lineblock ts-wrap"><div class="linehead">بعد الخط 3 <span class="dir">— ورشة الاختبار</span></div><div class="stations"><div class="st testshop' + (cars.length ? ' busy' : '') + '" aria-label="Test Shop"><div class="code" dir="ltr">Test Shop</div><div class="nm">ورشة الاختبار</div><div class="ar">' + (cars.length ? '🏁 ' + cars.length + ' عربة' : 'مفيش عربات دلوقتي') + '</div><div class="cars">' + cars.map(function(c){ return '<span class="carchip" dir="ltr">' + esc(carFull(c)) + '</span>'; }).join('') + '</div></div></div></div>';
 }
 /* ---------- ورشة الهارنيس: 4 ضبعات داكت + ترابيزتين تراي ---------- */
 function slotState(sl){
@@ -3484,6 +3527,8 @@ function stationTile(s, compact){
   var buffer = /buffer/i.test(s.name);
   var badges = '';
   badges += sbHTML(s.stops, s.issues);
+  var sg = (s.cars || []).map(function(c){ return c.stage; }).filter(Boolean)[0];
+  if (sg) badges += '<span class="sg-badge ' + sg + '" title="' + esc(STG[sg][1]) + '">' + STG[sg][0] + ' ' + (sg === 'ok' ? 'جودة' : sg === 'wait' ? 'مستني' : 'مرفوضة') + '</span>';
   if (s.parallel === 'لا') badges += '<span class="dot" title="عمل واحد بس في نفس الوقت">🔒</span>';
   return '<div class="st' + (s.jobs.length ? ' busy' : '') + (buffer ? ' buffer' : '') + '" data-st="'+esc(s.code)+'">' +
     '<div class="badges">' + badges + '</div>' +
@@ -3593,7 +3638,7 @@ function stationPanel(s){
   else h += '<b>العربات في المحطة</b>' + (s.cars.length ? '<div class="list" style="margin:6px 0 12px">' + s.cars.map(function(c){
     return '<div class="item" style="cursor:default"><div class="t">🚇 ' + carTag(c) + '</div><div class="m">' +
       (c.train ? '<span>قطار ' + esc(c.train) + '</span>' : '') + '</div>' +
-      (canMoveCars() ? '<div class="acts"><button class="btn sm" data-mv="' + esc(c.car) + '">نقل العربة</button></div>' : '') + '</div>';
+      stageActionsHTML(c, s) + (canMoveCars() ? '<div class="acts"><button class="btn sm" data-mv="' + esc(c.car) + '">نقل العربة</button></div>' : '') + '</div>';
   }).join('') + '</div>' : '<div class="sub">مفيش عربات مسجلة في المحطة دي.</div>');
   h += '<b>الشغل الجاري</b>' + (s.jobs.length ? '<div class="list" style="margin:6px 0 12px">' + s.jobs.map(function(j){
     var old = j.date && j.date < today();
@@ -3625,6 +3670,7 @@ function stationPanel(s){
       }).catch(function(e){ b.disabled = false; toast(e.message, 'err'); });
     };
   });
+  wireStagePanel();
   Array.prototype.forEach.call(document.querySelectorAll('[data-mv]'), function(b){
     b.onclick = function(){ var c = (B().cars || []).filter(function(x){ return x.car === b.dataset.mv; })[0] || { car: b.dataset.mv }; moveCarForm(c); };
   });
@@ -3662,7 +3708,7 @@ function moveCarForm(c){
     fieldHTML({ k:'status', t:'الحالة', type:'select', req:1, options: opts(B().status.carStatus) }, c.status || 'في الخط') +
     '</div>' +
     (c.car && !carPos(t0, u0, ty0) ? '<div class="note warn" style="margin-top:10px">العربة <bdi dir="ltr">' + esc(c.car) + '</bdi> متسجلة من غير قطر أو وحدة. اختارهم، والرقم الصح هيتحفظ مكان القديم.</div>' : '') +
-    '<div class="note" style="margin-top:10px">تسجيل وتحريك العربات على الخط ليك إنت بس. والمحطة ماتشيلش غير عربة واحدة. ومكان العربة بيتحدث تلقائي لما واحد فيكم يسجل عمل عليها في محطة. ولما العربة تخرج من الخط غيّر حالتها لـ «خرجت من الخط» فتختفي من قائمة الفنيين.</div>';
+    '<div class="note" style="margin-top:10px">تسجيل وتحريك العربات على الخط ليك إنت بس. والمحطة ماتشيلش غير عربة واحدة. ومكان العربة بيتحدث تلقائي لما واحد فيكم يسجل عمل عليها في محطة. ولما العربة تخلّص آخر محطة غيّر حالتها لـ «في Test Shop» — ولما تخرج من الخط خالص غيّرها لـ «خرجت من الخط» فتختفي من قائمة الفنيين. الجودة لازم تستلم المرحلة قبل التحريك (حسب بوابة التسليم في الإعدادات).</div>';
   openModal(c.car ? 'نقل عربة' : 'إضافة عربة', body, '<button class="btn primary" id="mvSave">حفظ</button><button class="btn" id="mvCancel">إلغاء</button>');
   $('mvCancel').onclick = closeModal;
   var tr = $('f_train'), un = $('f_unit'), ty = $('f_carType');
@@ -3673,7 +3719,7 @@ function moveCarForm(c){
     $('carPrevMv').innerHTML = car ? '<bdi dir="ltr" class="carname big">' + esc(carNameOf({ car: car, carType: ty.value, unit: un.value })) + '</bdi>' + (tr.value ? '  <span class="muted">(قطر ' + esc(tr.value) + ')</span>' : '') : '<span class="muted">هيظهر هنا بعد ما تختار القطر والوحدة والنوع</span>';
     var ex = car ? carByNo(car) : null, stv = $('f_station') ? $('f_station').value : '';
     var me = normCarNo(c.car || car || '');
-    var occ = stv && $('f_status').value !== 'خرجت من الخط' ? (B().cars || []).filter(function(x){ return x.station === stv && x.status !== 'خرجت من الخط' && normCarNo(x.car) !== me && normCarNo(x.car) !== normCarNo(car); })[0] : null;
+    var occ = stv && $('f_status').value !== 'خرجت من الخط' && $('f_status').value !== 'في Test Shop' ? (B().cars || []).filter(function(x){ return x.station === stv && !carGone(x) && normCarNo(x.car) !== me && normCarNo(x.car) !== normCarNo(car); })[0] : null;
     $('fmsg').innerHTML = occ ? '<div class="form-msg err">فيه عربة موجودة بالفعل في المحطة <bdi dir="ltr">' + esc(stv) + '</bdi> وهي <bdi dir="ltr" class="carname">' + esc(carFull(occ)) + '</bdi> — حرّكها الأول أو طلّعها من الخط.</div>' :
       (ex && normCarNo(ex.car) !== normCarNo(c.car || '') ? '<div class="form-msg warn">العربة ' + esc(car) + ' متسجلة قبل كده' + (ex.station ? ' في محطة ' + esc(ex.station) : '') + ' — الحفظ هيحرّكها للمحطة اللي هتختارها.</div>' : '');
     return occ;
@@ -3692,10 +3738,21 @@ function moveCarForm(c){
     if (refresh()) return;
     var d = { train: tr.value, unit: un.value, carType: ty.value, car: car, origCar: c.car || '', station: $('f_station').value, status: $('f_status').value };
     if (d.status === 'في الخط' && !d.station){ formMsg('اختار المحطة.'); return; }
+    if (d.status === 'في Test Shop') d.station = '';
     this.disabled = true;
-    call('moveCar', d).then(function(){ closeModal(); toast('تم حفظ العربة ' + carNameOf(d), 'ok'); return refreshBoot(); })
-      .then(function(){ go(S.view, S.params); })
-      .catch(function(e){ $('mvSave').disabled = false; formMsg(e.message); });
+    function send(){
+      call('moveCar', d).then(function(r){ closeModal(); if (r && r.warn) toast('اتحفظت العربة — ⚠ ' + r.warn, 'err'); else toast('تم حفظ العربة ' + carNameOf(d), 'ok'); return refreshBoot(); })
+        .then(function(){ go(S.view, S.params); })
+        .catch(function(e){
+          $('mvSave').disabled = false;
+          if (e.code === 'STAGE_GATE'){
+            var why = prompt(e.message + '\n\nاكتب سبب التحريك رغم كده (أو سيبها فاضية للإلغاء):');
+            if (why && why.trim()){ d.force = true; d.forceReason = why.trim(); $('mvSave').disabled = true; send(); return; }
+          }
+          formMsg(e.message, e.code === 'STAGE_GATE' ? 'warn' : 'err');
+        });
+    }
+    send();
   };
 }
 
@@ -4964,7 +5021,7 @@ VIEWS.cars = function(){
   var v = $('view'), car = S.params.car || '';
   var cars = (B().cars || []).slice().sort(function(a, b){ return String(a.car).localeCompare(String(b.car), 'en', { numeric: true }); });
   v.innerHTML = '<div class="row"><div><h1 class="page">🚃 تاريخ العربة</h1><p class="sub">كل اللي اتعمل في العربة من أول ما دخلت الخط: المحطات، مين اشتغل، الصور، التوقفات، وقبول الجودة</p></div></div>' +
-    '<div class="filters"><div class="f" style="min-width:260px">العربة<select id="chCar"><option value="">— اختار العربة —</option>' + cars.map(function(c){ var n = normCarNo(c.car); return '<option value="' + esc(n) + '"' + (n === car ? ' selected' : '') + '>⁦' + esc(carFull(c)) + '⁩ — ' + esc(c.status === 'خرجت من الخط' ? 'خرجت' : (c.station || '')) + '</option>'; }).join('') + '</select></div></div><div id="chBody">' +
+    '<div class="filters"><div class="f" style="min-width:260px">العربة<select id="chCar"><option value="">— اختار العربة —</option>' + cars.map(function(c){ var n = normCarNo(c.car); return '<option value="' + esc(n) + '"' + (n === car ? ' selected' : '') + '>⁦' + esc(carFull(c)) + '⁩ — ' + esc(c.status === 'خرجت من الخط' ? 'خرجت' : c.status === 'في Test Shop' ? 'Test Shop' : (c.station || '')) + '</option>'; }).join('') + '</select></div></div><div id="chBody">' +
     (car ? loadingHTML() : emptyHTML('اختار عربة', 'أو دوس على رقم أي عربة في السجلات.')) + '</div>';
   $('chCar').onchange = function(){ go('cars', { car: this.value }); };
   if (!car) return;
@@ -4974,6 +5031,8 @@ VIEWS.cars = function(){
     var head = '<div class="card ch-head"><div class="ch-info"><b class="ch-name ch-lbl">🚃 بيانات العربة</b>' +
       '<div class="m"><span>🚄 قطار ' + esc(c.train || '-') + '</span><span>📍 ' + esc(c.station ? stationLabel(c.station) : (c.status || '')) + '</span><span>' + xChip(c.status) + '</span></div>' +
       '<div class="m"><span>⚡ ' + h.prod.filter(function(r){ return r.side !== 'quality'; }).length + ' سجل شغل</span><span>🔎 ' + h.prod.filter(function(r){ return r.side === 'quality'; }).length + ' سجل جودة</span><span>⏸️ ' + h.stops.length + ' توقف</span><span>⚠️ ' + h.issues.length + ' مشكلة</span><span>📦 ' + h.materials.length + ' طلب خامات</span></div></div>' + carArt(c, pct) + '</div>';
+    var jr = h.journey ? '<div class="sec-title"><h2>رحلة الجودة — تسليم المراحل</h2></div><div class="card">' + stgDots(h.journey.stages.map(function(x){ return { c: x.code, s: x.state }; })) +
+      '<div class="sub" style="margin:8px 0 0">استلمت الجودة ' + h.journey.ok + ' من ' + h.journey.total + ' مرحلة (' + h.journey.pct + '%)' + (h.journey.wait ? ' — مستنية: ' + h.journey.wait : '') + (h.journey.bad ? ' — مرفوضة: ' + h.journey.bad : '') + (h.journey.skip ? ' — فاتت من غير تسليم: ' + h.journey.skip : '') + (h.journey.testShop ? ' — 🏁 في Test Shop' : h.journey.left ? ' — خرجت من الخط' : '') + '</div></div>' : '';
     var stations = h.stations.filter(function(s){ return s.total || s.records || s.current; });
     var st = '<div class="sec-title"><h2>خطوات الكهرباء في كل محطة</h2></div>' + (h.stepsTotal ? '' : '<div class="note">خطوات الكهرباء لسه مااتكتبتش في ورقة «خطوات الكهرباء» — أول ما تتكتب (لكل محطة ونوع عربة) النسبة هتظهر هنا لوحدها.</div>') +
       (stations.length ? '<div class="ch-stations">' + stations.map(function(s){
@@ -4987,6 +5046,7 @@ VIEWS.cars = function(){
     h.prod.forEach(function(r){ ITEM_CACHE[r.id] = { e: 'prod', r: r }; ev.push({ t: r.date + ' ' + (r.startTime || ''), ic: r.side === 'quality' ? '🔎' : '⚡', cls: r.side === 'quality' ? 'qa' : 'wk', title: (r.side === 'quality' ? 'جودة: ' : '') + (r.step || '') + ' — ' + r.station, sub: (r.techs || '') + ' — ' + r.status, ph: r.photos, id: r.id }); });
     h.stops.forEach(function(r){ ITEM_CACHE[r.id] = { e: 'stop', r: r }; ev.push({ t: r.start || r.date, ic: '⏸️', cls: 'st', title: 'توقف: ' + (r.reason || '') + ' — ' + r.station, sub: (r.end ? fmtMin(r.minutes) : 'مستمر') + ' — ' + r.status, ph: r.photos, id: r.id }); });
     h.issues.forEach(function(r){ ITEM_CACHE[r.id] = { e: 'issue', r: r }; ev.push({ t: r.date, ic: '⚠️', cls: 'is', title: 'مشكلة: ' + r.title, sub: r.priority + ' — ' + r.status, ph: r.photos, id: r.id }); });
+    (h.stageLog || []).forEach(function(r){ ev.push({ t: r.handedAt, ic: '🧾', cls: 'qa', title: 'تسليم مرحلة ' + r.station + (num(r.seq) > 1 ? ' (محاولة ' + num(r.seq) + ')' : ''), sub: 'سلّمها ' + (r.handedBy || '') }); if (r.receivedAt && (r.status === 'تم الاستلام' || r.status === 'مرفوض')) ev.push({ t: r.receivedAt, ic: r.status === 'تم الاستلام' ? '✅' : '❌', cls: 'qa', title: (r.status === 'تم الاستلام' ? 'الجودة استلمت مرحلة ' : 'الجودة رفضت مرحلة ') + r.station, sub: (r.receivedBy || '') + (r.qcNote ? ' — ' + r.qcNote : '') }); });
     h.materials.forEach(function(r){ XCACHE[r.id] = { e: 'material', r: r }; ev.push({ t: r.date, ic: '📦', cls: 'mt', title: 'خامات: ' + r.item, sub: r.status, ph: r.photos, x: r.id }); });
     h.safety.forEach(function(r){ XCACHE[r.id] = { e: 'safety', r: r }; ev.push({ t: r.date, ic: '⛑️', cls: 'sf', title: 'سلامة: ' + r.kind, sub: r.status, ph: r.photos, x: r.id }); });
     ev.sort(function(a, b){ return String(a.t) < String(b.t) ? 1 : -1; });
@@ -4994,7 +5054,7 @@ VIEWS.cars = function(){
       return '<div class="ch-ev ' + e.cls + '"' + (e.id ? ' data-item="' + esc(e.id) + '"' : e.x ? ' data-x="' + esc(e.x) + '"' : '') + '><i>' + e.ic + '</i><div class="ch-evb"><b>' + esc(e.title) + '</b><div class="m"><span>' + ltr(String(e.t).trim()) + '</span><span>' + esc(e.sub || '') + '</span></div>' +
         (photoIdsOf(e.ph).length ? '<div class="ch-ph">' + photoIdsOf(e.ph).slice(0, 4).map(function(id){ return '<button type="button" class="ch-pt" data-chph="' + esc(id) + '" data-chset="' + esc(photoIdsOf(e.ph).join(',')) + '"><span class="pload"></span></button>'; }).join('') + '</div>' : '') + '</div></div>';
     }).join('') + '</div>' : emptyHTML('مفيش أحداث للعربة دي لسه', ''));
-    $('chBody').innerHTML = head + st + tl;
+    $('chBody').innerHTML = head + jr + st + tl;
     wireItems(); loadChPhotos(); alignChRail();
     Array.prototype.forEach.call(document.querySelectorAll('#chBody [data-x]'), function(el){ el.onclick = function(){ var c2 = XCACHE[el.dataset.x]; if (c2) openXForm(c2.e, c2.r); }; });
   }).catch(function(e){ $('chBody').innerHTML = emptyHTML('مش قادر أحمّل تاريخ العربة', e.message); });
@@ -5003,6 +5063,144 @@ document.addEventListener('click', function(ev){
   var a = ev.target.closest('[data-car]'); if (!a) return;
   ev.preventDefault(); ev.stopPropagation(); closeModal(); go('cars', { car: a.dataset.car });
 }, true);
+
+/* ---------- 8.5) تسليم المراحل — الإنتاج بيسلّم كل محطة للجودة والجودة بتستلم أو بترفض لحد Test Shop ---------- */
+var STG = { ok:['✓','تم الاستلام','c-green'], wait:['⏳','مستني الجودة','c-amber'], bad:['✕','مرفوضة','c-red'], skip:['–','فاتت من غير تسليم',''], here:['●','العربة هنا','c-blue'], todo:['○','لسه','']};
+var STG_CACHE = {};
+function stgChip(s){ var m = STG[s] || STG.todo; return '<span class="chip ' + m[2] + '">' + m[0] + ' ' + m[1] + '</span>'; }
+function stgDT(s){ s = String(s || ''); var m = s.match(/^(\d{4}-\d{2}-\d{2})[ T](\d{1,2}:\d{2})/); return m ? ltr(m[1]) + ' ' + esc(t12(m[2])) : esc(s); }
+function stgWait(min){ return min >= 60 ? Math.floor(min / 60) + ' ساعة' + (min % 60 ? ' و ' + (min % 60) + ' دقيقة' : '') : min + ' دقيقة'; }
+function stgDots(dots){
+  return '<span class="sg-dots" role="img" aria-label="' + esc(dots.filter(function(d){ return d.s === 'ok'; }).length + ' مرحلة مستلمة من ' + dots.length) + '">' + dots.map(function(d){
+    return '<i class="sg-d sg-' + d.s + '" title="' + esc(d.c + ' — ' + (STG[d.s] || STG.todo)[1]) + '">' + (STG[d.s] || STG.todo)[0] + '</i>'; }).join('') + '</span>';
+}
+function stgRow(r, acts){
+  STG_CACHE[r.id] = r;
+  return '<div class="card sg-row sg-' + (r.status === 'مرفوض' ? 'bad' : r.status === 'تم الاستلام' ? 'ok' : r.status === 'اتلغى' ? 'x' : (r.late ? 'late' : 'wait')) + '">' +
+    '<div class="sg-top"><b class="sg-car" dir="ltr">' + esc(r.carName || r.car) + '</b><span class="chip">محطة ' + ltr(r.station) + '</span>' +
+    (r.status === 'بانتظار الاستلام' ? '<span class="chip ' + (r.late ? 'c-red' : 'c-amber') + '">⏳ مستني الجودة' + (r.waitMin >= 1 ? ' من ' + esc(stgWait(r.waitMin)) : '') + (r.late ? ' — اتأخر' : '') + '</span>'
+      : r.status === 'مرفوض' ? '<span class="chip c-red">✕ مرفوضة</span>' : r.status === 'تم الاستلام' ? '<span class="chip c-green">✓ تم الاستلام</span>' : '<span class="chip">اتلغى</span>') +
+    (num(r.seq) > 1 ? '<span class="chip">محاولة ' + num(r.seq) + '</span>' : '') + (r.forced ? '<span class="chip c-amber">باستثناء</span>' : '') + photoChip(r.photos) + '</div>' +
+    '<div class="m"><span>🛠 سلّمها ' + esc(r.handedBy || '') + '</span><span>🕒 ' + stgDT(r.handedAt) + '</span>' + (r.receivedBy ? '<span>🔎 ' + esc(r.receivedBy) + '</span><span>🕒 ' + stgDT(r.receivedAt) + '</span>' : '') + '</div>' +
+    (r.steps ? '<div class="sub sg-n">الشغل: ' + esc(r.steps) + '</div>' : '') + (r.handNote ? '<div class="sub sg-n">ملاحظة التسليم: ' + esc(r.handNote) + '</div>' : '') +
+    (r.forced ? '<div class="sub sg-n">سبب الاستثناء: ' + esc(r.forced) + '</div>' : '') + (r.qcNote ? '<div class="sg-qc">' + (r.status === 'مرفوض' ? '❌ سبب الرفض: ' : '🔎 ملاحظة الجودة: ') + esc(r.qcNote) + '</div>' : '') +
+    (acts ? '<div class="acts">' + acts + '</div>' : '') + '</div>';
+}
+function num(x){ var n = parseFloat(x); return isNaN(n) ? 0 : n; }
+VIEWS.stages = function(){
+  var v = $('view');
+  v.innerHTML = '<div class="row"><div><h1 class="page">🧾 تسليم المراحل</h1><p class="sub">الإنتاج بيسلّم كل محطة للجودة، والجودة بتستلم أو بترفض بسبب — لحد ما العربية تخرج من الخط وتروح Test Shop</p></div><span class="sp"></span><span id="sgTop"></span></div><div id="sgBody">' + loadingHTML() + '</div>';
+  call('stageList', {}).then(function(d){
+    S.stageData = d; STG_CACHE = {};
+    var c = d.counts, can = d.can;
+    $('sgTop').innerHTML = can.hand ? '<button class="btn primary" id="sgNew">🧾 تسليم مرحلة للجودة</button>' : '';
+    if ($('sgNew')) $('sgNew').onclick = function(){ stageHandForm({}); };
+    var h = '<div class="grid g4">' +
+      kpi('مستنية الاستلام', c.pending, c.late ? 'متأخرة أكتر من ' + d.waitH + ' ساعة: ' + c.late : 'مفيش متأخر', 'k1', 'logs') +
+      kpi('مرفوضة لسه', c.rejected, c.mineRejected ? 'منها ' + c.mineRejected + ' بتاعتك' : 'محتاجة تصليح وتسليم تاني', 'k3', 'alert') +
+      kpi('اتسلّم النهارده', c.handedToday, 'اتستلم: ' + c.receivedToday + ' — اترفض: ' + c.rejectedToday, 'k2', 'target') +
+      kpi('Test Shop', d.testShop.count, c.avgWaitMin == null ? 'مفيش استلام النهارده' : 'متوسط انتظار الاستلام النهارده: ' + stgWait(c.avgWaitMin), 'k4', 'pause') + '</div>';
+    h += '<div class="note" style="margin-top:12px">بوابة التسليم: <b>' + esc(d.gate) + '</b> — ' + (d.gate === 'تحذير' ? 'لو العربة اتحركت قبل استلام الجودة بيظهر تحذير بس.' : d.gate === 'إلزامي' ? 'العربة مابتتحركش قبل استلام الجودة إلا باستثناء بسبب مكتوب.' : 'التحريك حر من غير أي تنبيه.') + ' الحالة «مستني الجودة» مش معناها إن المرحلة اتقبلت.</div>';
+    h += '<div class="sec-title"><h2>مستنية استلام الجودة <span class="chip">' + d.pending.length + '</span></h2></div>' + (d.pending.length ? d.pending.map(function(r){
+      return stgRow(r, (can.receive ? '<button class="btn sm primary" data-sgok="' + esc(r.id) + '">✓ استلام</button><button class="btn sm danger" data-sgno="' + esc(r.id) + '">✕ رفض</button>' : '') +
+        (can.hand && (r.handedEmail === B().me.email || isMgr()) ? '<button class="btn sm" data-sgx="' + esc(r.id) + '">إلغاء التسليم</button>' : ''));
+    }).join('') : emptyHTML('مفيش تسليمات مستنية', 'كل اللي اتسلّم اتقرر فيه.'));
+    h += '<div class="sec-title"><h2>مرفوضة — لسه ماتسلّمتش تاني <span class="chip">' + d.rejected.length + '</span></h2></div>' + (d.rejected.length ? d.rejected.map(function(r){
+      return stgRow(r, can.hand ? '<button class="btn sm primary" data-sgre="' + esc(r.id) + '">🔁 صلّحت — سلّم تاني</button>' : '');
+    }).join('') : emptyHTML('مفيش مراحل مرفوضة', ''));
+    h += '<div class="sec-title"><h2>رحلة العربات على الخط</h2></div>' + (d.cars.length ? '<div class="sg-cars">' + d.cars.map(function(x){
+      return '<a class="card sg-car-card" data-car="' + esc(x.car) + '"><div class="sg-top"><b class="sg-car" dir="ltr">' + esc(x.carName || x.car) + '</b><span class="chip">' + (x.testShop ? '🏁 Test Shop' : esc(x.station || x.status || '')) + '</span></div>' +
+        stgDots(x.dots) + '<div class="sub" style="margin:6px 0 0">استلمت الجودة ' + x.ok + ' من ' + x.total + ' مرحلة (' + x.pct + '%)' + (x.wait ? ' — مستنية: ' + x.wait : '') + (x.bad ? ' — مرفوضة: ' + x.bad : '') + (x.skip ? ' — فاتت من غير تسليم: ' + x.skip : '') + '</div></a>';
+    }).join('') + '</div><div class="sub">○ لسه — ● العربة هنا — ⏳ مستني الجودة — ✓ مستلمة — ✕ مرفوضة — – فاتت من غير تسليم</div>' : emptyHTML('مفيش عربات على الخط', ''));
+    h += '<div class="sec-title"><h2>السجل — آخر أسبوعين <span class="chip">' + d.rows.length + '</span></h2>' + (d.rows.length && isAdmin() ? '<button class="btn sm" id="sgCsv">⬇️ Excel</button>' : '') + '</div>' +
+      (d.rows.length ? '<div class="tbl-wrap" style="max-height:420px"><table class="tbl"><tr><th>العربة</th><th>المحطة</th><th>محاولة</th><th>الحالة</th><th>سلّمها</th><th>وقت التسليم</th><th>استلمها / رفضها</th><th>وقت القرار</th><th>ملاحظة الجودة</th></tr>' +
+        d.rows.map(function(r){ return '<tr><td dir="ltr">' + esc(r.carName || r.car) + '</td><td>' + esc(r.station) + '</td><td>' + num(r.seq) + '</td><td>' + esc(r.status) + '</td><td>' + esc(r.handedBy) + '</td><td>' + stgDT(r.handedAt) + '</td><td>' + esc(r.receivedBy || '—') + '</td><td>' + (r.receivedAt ? stgDT(r.receivedAt) : '—') + '</td><td class="det">' + esc(r.qcNote || '') + '</td></tr>'; }).join('') + '</table></div>' : emptyHTML('مفيش تسليمات في الفترة دي', ''));
+    $('sgBody').innerHTML = h;
+    wireStageActions(d);
+    if ($('sgCsv')) $('sgCsv').onclick = function(){ downloadCSV('تسليم المراحل', ['العربة','المحطة','المحاولة','الحالة','سلّمها','وقت التسليم','استلمها/رفضها','وقت القرار','ملاحظة التسليم','ملاحظة الجودة','استثناء'], d.rows.map(function(r){ return [r.carName || r.car, r.station, r.seq, r.status, r.handedBy, r.handedAt, r.receivedBy, r.receivedAt, r.handNote, r.qcNote, r.forced]; }), 'NERIC-stages'); };
+  }).catch(function(e){ $('sgBody').innerHTML = emptyHTML('مش قادر أحمّل تسليم المراحل', e.message, '<button class="btn primary" onclick="go(\'stages\')">جرّب تاني</button>'); });
+};
+function wireStageActions(d){
+  function by(id){ return STG_CACHE[id]; }
+  Array.prototype.forEach.call(document.querySelectorAll('[data-sgok]'), function(b){ b.onclick = function(){ stageDecideForm(by(b.dataset.sgok), 'تم الاستلام'); }; });
+  Array.prototype.forEach.call(document.querySelectorAll('[data-sgno]'), function(b){ b.onclick = function(){ stageDecideForm(by(b.dataset.sgno), 'مرفوض'); }; });
+  Array.prototype.forEach.call(document.querySelectorAll('[data-sgre]'), function(b){ b.onclick = function(){ var r = by(b.dataset.sgre); stageHandForm({ car: r.car, station: r.station, redo: r }); }; });
+  Array.prototype.forEach.call(document.querySelectorAll('[data-sgx]'), function(b){ b.onclick = function(){
+    if (!confirm('تلغي التسليم ده؟ هيرجع للإنتاج ويقدر يسلّم تاني.')) return;
+    b.disabled = true; call('stageCancel', { id: b.dataset.sgx }).then(function(){ toast('اتلغى التسليم', 'ok'); go('stages', {}, true); }).catch(function(e){ b.disabled = false; toast(e.message, 'err'); });
+  }; });
+}
+/** الإنتاج بيسلّم مرحلة (عربة × محطة) */
+function stageHandForm(pre){
+  pre = pre || {};
+  var cars = (B().cars || []).filter(function(c){ return c.car && !carGone(c); });
+  var sts = stationOptions(true).filter(function(o){ return !isHW(o.v); });
+  var c0 = pre.car ? normCarNo(pre.car) : (cars.length === 1 ? normCarNo(cars[0].car) : '');
+  var st0 = pre.station || (c0 ? ((carByNo(c0) || {}).station || '') : '');
+  var ph = { k: 'photos', t: 'صور الشغل بعد التسليم (اختياري)', type: 'photos', kind: 'stage', full: 1 };
+  var body = '<div id="fmsg"></div>' + (pre.redo ? '<div class="sg-qc" style="margin-bottom:10px">❌ سبب الرفض: ' + esc(pre.redo.qcNote || '') + '</div>' : '') +
+    '<div class="note" style="margin-bottom:10px">المرحلة بتتسلّم للجودة لما كل خطوات الشغل على العربة في المحطة تبقى «مكتمل» ومفيش توقف مفتوح.</div><div class="form">' +
+    '<div class="fld"><label for="sgCar">العربة <span class="req">*</span></label><select id="sgCar"><option value="">— اختار —</option>' + cars.map(function(c){ var n = normCarNo(c.car); return '<option value="' + esc(n) + '"' + (n === c0 ? ' selected' : '') + '>' + esc(carFull(c)) + '</option>'; }).join('') + '</select></div>' +
+    '<div class="fld"><label for="sgSt">المحطة <span class="req">*</span></label><select id="sgSt"><option value="">— اختار —</option>' + sts.map(function(o){ return '<option value="' + esc(o.v) + '"' + (o.v === st0 ? ' selected' : '') + '>' + esc(o.t) + '</option>'; }).join('') + '</select></div>' +
+    '<div class="fld full"><label for="sgNote">ملاحظة للجودة (اختياري)</label><textarea id="sgNote" placeholder="مثال: خلصنا التوصيلات وجاهزة للفحص"></textarea></div>' +
+    '<div class="fld full hidden" id="sgWhyBox"><label for="sgWhy">سبب التسليم رغم وجود شغل أو توقف مفتوح <span class="req">*</span></label><textarea id="sgWhy" placeholder="اكتب ليه بتسلّم مع إن فيه حاجة مفتوحة"></textarea></div>' +
+    fieldHTML(ph, '', false) + '</div>';
+  FORM_REC = {}; FORM_OPTS = {};
+  openModal('🧾 تسليم مرحلة للجودة', body, '<button class="btn primary" id="sgSave">تسليم للجودة</button><button class="btn" id="fcancel">إلغاء</button>');
+  $('fcancel').onclick = closeModal; wirePhotos('f_photos', ph, false);
+  $('sgCar').onchange = function(){ var c = carByNo(this.value); if (c && c.station && !$('sgSt').value) $('sgSt').value = c.station; };
+  $('sgSave').onclick = function(){
+    var car = $('sgCar').value, st = $('sgSt').value;
+    if (!car){ formMsg('اختار العربة.'); return; } if (!st){ formMsg('اختار المحطة.'); return; }
+    if (PHOTO_BUSY > 0){ formMsg('استنى لحظة — الصورة لسه بترفع.', 'warn'); return; }
+    var data = { car: car, station: st, notes: $('sgNote').value, photos: readField(ph) };
+    if (!$('sgWhyBox').classList.contains('hidden')){ data.force = true; data.forceReason = $('sgWhy').value; }
+    var b = this; b.disabled = true;
+    call('stageHand', data).then(function(r){ closeModal(); toast('اتسلّمت المرحلة للجودة ✅' + (r.warnings && r.warnings.length ? ' — ' + r.warnings[0] : ''), 'ok'); return refreshBoot(); })
+      .then(function(){ go(S.view, S.params, true); })
+      .catch(function(e){
+        b.disabled = false;
+        if (e.code === 'STAGE_OPEN' && isMgr()){ $('sgWhyBox').classList.remove('hidden'); formMsg(e.message, 'warn'); return; }
+        formMsg(e.message, e.code === 'STAGE_DUP' ? 'warn' : 'err');
+      });
+  };
+}
+/** الجودة بتستلم أو بترفض (الرفض لازم سبب) */
+function stageDecideForm(r, dec){
+  if (!r) return; var ok = dec === 'تم الاستلام';
+  var ph = { k: 'photos', t: ok ? 'صور (اختياري)' : 'صور العيب (اختياري)', type: 'photos', kind: 'stage', full: 1 };
+  FORM_REC = {}; FORM_OPTS = {};
+  openModal(ok ? '✓ استلام المرحلة' : '✕ رفض المرحلة', '<div id="fmsg"></div><div class="note"><b dir="ltr">' + esc(r.carName || r.car) + '</b> — محطة ' + esc(r.station) + ' — سلّمها ' + esc(r.handedBy || '') + (r.steps ? '<br>الشغل: ' + esc(r.steps) : '') + (r.handNote ? '<br>ملاحظة التسليم: ' + esc(r.handNote) : '') + '</div>' +
+    '<div class="form" style="margin-top:10px"><div class="fld full"><label for="sgQc">' + (ok ? 'ملاحظة (اختياري)' : 'سبب الرفض <span class="req">*</span>') + '</label><textarea id="sgQc" placeholder="' + (ok ? 'مثال: اتفحصت وتمام' : 'اكتب العيب علشان الإنتاج يعرف يصلّحه') + '"></textarea></div>' + fieldHTML(ph, '', false) + '</div>' +
+    '<div class="sub">' + (ok ? 'العربة تقدر تتحرك للمحطة اللي بعدها.' : 'المرحلة هترجع للإنتاج يصلّح ويسلّم تاني، وهيوصلهم إشعار بالسبب.') + '</div>',
+    '<button class="btn ' + (ok ? 'primary' : 'danger') + '" id="sgGo">' + (ok ? '✓ تأكيد الاستلام' : '✕ تأكيد الرفض') + '</button><button class="btn" id="fcancel">إلغاء</button>');
+  $('fcancel').onclick = closeModal; wirePhotos('f_photos', ph, false);
+  $('sgGo').onclick = function(){
+    var note = $('sgQc').value.trim();
+    if (!ok && !note){ formMsg('اكتب سبب الرفض.'); return; }
+    if (PHOTO_BUSY > 0){ formMsg('استنى لحظة — الصورة لسه بترفع.', 'warn'); return; }
+    var b = this; b.disabled = true;
+    call('stageDecide', { id: r.id, decision: dec, notes: note, photos: readField(ph) }).then(function(){ closeModal(); toast(ok ? 'اتستلمت المرحلة ✅' : 'اترفضت المرحلة وراحلهم إشعار', 'ok'); return refreshBoot(); })
+      .then(function(){ go(S.view, S.params, true); })
+      .catch(function(e){ b.disabled = false; formMsg(e.message, e.code === 'STAGE_DONE' ? 'warn' : 'err'); });
+  };
+}
+/** أزرار المرحلة على كل عربة جوه لوحة المحطة */
+function stageActionsHTML(c, s){
+  if (isHW(s.code) || s.electrical === 'لا' || carGone(c) || !canWrite()) return '';
+  var h = '', st = c.stage || '';
+  if (st === 'wait'){ h += '<span class="chip c-amber">⏳ مستني استلام الجودة</span>'; if (B().canStageReceive && c.stageId) h += '<button class="btn sm primary" data-sgdec="ok" data-sgid="' + esc(c.stageId) + '">✓ استلام</button><button class="btn sm danger" data-sgdec="no" data-sgid="' + esc(c.stageId) + '">✕ رفض</button>'; }
+  else if (st === 'ok') h += '<span class="chip c-green">✓ الجودة استلمت المرحلة</span>';
+  else { if (st === 'bad') h += '<span class="chip c-red">✕ مرفوضة — صلّح وسلّم تاني</span>'; if (B().canStageHand) h += '<button class="btn sm primary" data-sgnew="' + esc(c.car) + '" data-sgst="' + esc(s.code) + '">🧾 ' + (st === 'bad' ? 'سلّم تاني للجودة' : 'سلّم المرحلة للجودة') + '</button>'; }
+  return h ? '<div class="acts sg-acts">' + h + '</div>' : '';
+}
+function wireStagePanel(){
+  Array.prototype.forEach.call(document.querySelectorAll('[data-sgnew]'), function(b){ b.onclick = function(){ closeModal(); stageHandForm({ car: b.dataset.sgnew, station: b.dataset.sgst }); }; });
+  Array.prototype.forEach.call(document.querySelectorAll('[data-sgdec]'), function(b){ b.onclick = function(){
+    var id = b.dataset.sgid, dec = b.dataset.sgdec === 'ok' ? 'تم الاستلام' : 'مرفوض'; closeModal();
+    call('stageList', {}).then(function(d){ var r = d.pending.filter(function(x){ return x.id === id; })[0]; if (r) stageDecideForm(r, dec); else toast('التسليم ده اتقرر فيه قبل كده — حدّث الصفحة', 'err'); }).catch(function(e){ toast(e.message, 'err'); });
+  }; });
+}
 
 /* ---------- 8) مصفوفة المهارات ---------- */
 var SKILL_LV = ['—', 'بيتعلم', 'بإشراف', 'مستقل', 'خبير وبيدرّب'];
@@ -5065,7 +5263,7 @@ VIEWS.exceptions = function(){
     (isOwner() ? '<button class="btn" data-go="mailrep">📨 التقرير بالبريد</button>' : '') + '</div><div id="exBody">' + loadingHTML('بدوّر على الاستثناءات...') + '</div>';
   call('exceptions', {}).then(function(r){
     var gs = r.groups.filter(function(g){ return g.count; });
-    var go2 = { att: 'att', prod: workView(), stop: 'stop', issue: 'issue', material: 'material', safety: 'safety', leaveReq: 'leave', handover: 'handover', task: 'tasks' };
+    var go2 = { att: 'att', prod: workView(), stop: 'stop', issue: 'issue', material: 'material', safety: 'safety', leaveReq: 'leave', handover: 'handover', task: 'tasks', stage: 'stages' };
     $('exBody').innerHTML = '<div class="ex-top' + (r.total ? '' : ' clean') + '"><b>' + r.total + '</b><span>' + (r.total ? 'حاجة محتاجة متابعة' : 'كله تمام — مفيش استثناءات ✅') + '</span><small>من ' + ltr(r.from) + ' لـ ' + ltr(r.to) + '</small></div>' +
       (gs.length ? '<div class="ex-grid">' + gs.map(function(g){
         return '<div class="card ex-g t-' + g.tone + '"><div class="ex-h"><b>' + esc(g.title) + '</b><span class="ex-n">' + g.count + '</span></div><div class="ex-items">' + g.items.slice(0, 8).map(function(it){
@@ -5303,7 +5501,7 @@ function meetingForm(r){
 /* ---------- رسمة العربة الكبيرة (تاريخ العربة): نفس رسمة لوحة الخطوط بتفاصيل أكتر، واقفة على القضبان ---------- */
 function carArt(c, pct){
   ensureCarDefs();
-  var t = String(c.carType || '').toUpperCase(), onLine = c.status !== 'خرجت من الخط' && !!c.station;
+  var t = String(c.carType || '').toUpperCase(), onLine = !carGone(c) && !!c.station;
   var name = c.carName || c.car;
   return '<div class="ch-art"><div class="stage3d ch-stage"><div class="track3d"><i class="sl"></i><i class="rl a"></i><i class="rl b"></i><i class="gl"></i></div>' +
     '<div class="car3d ch-car">' + carSVG(t, false, c.station === '#19', true) + '<i class="shadow"></i></div></div>' +
@@ -5507,7 +5705,7 @@ if (!window.NERIC_API || /PASTE/.test(window.NERIC_API)) {
   if (window.matchMedia) try { matchMedia('(prefers-color-scheme: dark)').addEventListener('change', sync); } catch(e){}
 })();
 /* التثبيت والعمل من غير نت: الـ Service Worker بيحفظ شكل التطبيق، والبيانات دايمًا من السيرفر */
-if ('serviceWorker' in navigator) window.addEventListener('load', function(){ navigator.serviceWorker.register('sw.js?v=202611161028').catch(function(){}); });
+if ('serviceWorker' in navigator) window.addEventListener('load', function(){ navigator.serviceWorker.register('sw.js?v=202612021423').catch(function(){}); });
 </script>
 </body>
 </html>
