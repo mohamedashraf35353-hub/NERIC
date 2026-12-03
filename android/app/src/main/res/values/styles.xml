@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <color name="primary">#0A5CFF</color>
+    <color name="icon_bg">#8EC5F2</color>
     <style name="AppTheme" parent="android:Theme.Material.Light.NoActionBar" />
 </resources>

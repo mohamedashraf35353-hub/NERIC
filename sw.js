@@ -1,6 +1,6 @@
-// NERIC — Service Worker (نسخة 202612022109)
-const CACHE = 'neric-202612022109';
-const SHELL = ['./', 'index.html', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png', 'icon-maskable-512.png', 'apple-touch-icon.png', 'badge-96.png'];
+// NERIC — Service Worker (نسخة 202612030638)
+const CACHE = 'neric-202612030638';
+const SHELL = ['./', 'index.html', 'manifest.webmanifest', 'icon-192-v2.png', 'icon-512-v2.png', 'icon-maskable-512-v2.png', 'apple-touch-icon-v2.png', 'badge-96.png'];
 self.addEventListener('install', e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(SHELL)).then(() => self.skipWaiting())); });
 self.addEventListener('activate', e => { e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== CACHE).map(k => caches.delete(k)))).then(() => self.clients.claim())); });
 self.addEventListener('fetch', e => {
@@ -32,7 +32,7 @@ self.addEventListener('push', e => {
     lines = lines.concat([d.line || d.body || '']).slice(-5);
     await self.registration.showNotification(d.title || 'NERIC', {
       body: lines.length > 1 ? lines.join('\n') : (d.body || ''), tag, renotify: true,
-      icon: 'icon-192.png', badge: 'badge-96.png', dir: 'rtl', lang: 'ar', vibrate: [90, 50, 90], timestamp: Date.now(),
+      icon: 'icon-192-v2.png', badge: 'badge-96.png', dir: 'rtl', lang: 'ar', vibrate: [90, 50, 90], timestamp: Date.now(),
       data: { conv: d.conv || '', view: d.view || '', lines }
     });
   })());
