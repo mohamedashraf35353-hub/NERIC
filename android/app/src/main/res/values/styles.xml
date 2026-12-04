@@ -1,6 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <color name="primary">#0A5CFF</color>
+    <color name="primary">#0B1220</color>
     <color name="icon_bg">#8EC5F2</color>
-    <style name="AppTheme" parent="android:Theme.Material.Light.NoActionBar" />
+    <color name="splash_bg">#0B1220</color>
+    <style name="AppTheme" parent="android:Theme.Material.NoActionBar">
+        <item name="android:windowBackground">@color/splash_bg</item>
+        <item name="android:statusBarColor">@color/splash_bg</item>
+        <item name="android:navigationBarColor">@color/splash_bg</item>
+    </style>
 </resources>
