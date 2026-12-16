@@ -11,7 +11,7 @@
 <meta name="apple-mobile-web-app-title" content="NERIC">
 <link rel="apple-touch-icon" href="apple-touch-icon-v2.png">
 <link rel="icon" type="image/png" href="icon-192-v2.png">
-<script src="config.js?v=202612160640"></script>
+<script src="config.js?v=202612160750"></script>
 <title>NERIC</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
@@ -1486,7 +1486,7 @@ table.sk tbody th{text-align:start;position:sticky;inset-inline-start:0;backgrou
 .pp-i .cav.sm{width:30px!important;height:30px!important;flex-basis:30px!important;font-size:13px!important}
 .pp-i span{display:flex;flex-direction:column;min-width:0}
 .pp-i b{font-size:13px}.pp-i small{font-size:11px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-/* مستلمو التقارير (إصدار 2026.12.16-ط) */
+/* مستلمو التقارير (إصدار 2026.12.16-ط، وفُتحت للمشرفين فمن فوقهم في 2026.12.16-ي) */
 .rc-tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px;justify-content:center}
 .rc-tabs .chip{cursor:pointer;border:1.5px solid var(--line);padding:6px 12px;font-size:13px}
 .rc-tabs .chip.on{background:var(--work);color:#fff;border-color:var(--work)}
@@ -2137,7 +2137,7 @@ function dlgChipHTML(){
     '<i aria-hidden="true">🤝</i><span>' + esc(t) + '</span>' +
     (c.canDelegate && by.length ? '<b class="r-dlg-n" title="أُسند إليّ الاعتماد من ' + by.length + '">' + by.length + '</b>' : '') + '</button>';
 }
-var UI_VER = '2026.12.16-ط';   // رقم إصدار الواجهة: يظهر أسفل القائمة الجانبية للتأكد من أن النسخة المنشورة هي الأحدث
+var UI_VER = '2026.12.16-ي';   // رقم إصدار الواجهة: يظهر أسفل القائمة الجانبية للتأكد من أن النسخة المنشورة هي الأحدث
 var DLG_HELP = 'يظهر في القائمة كل من هم تحتك في التسلسل الإداري، ومنهم الفنيون، ومن يماثلك في المنصب والقسم. يعتمد المُسنَد إليه الطلبات التي تصل إليك مدة الإسناد، وتبقى أنت قادرًا على اعتمادها، ولا يعتمد أحد طلبه هو. اترك التاريخ فارغًا ليستمر الإسناد حتى تلغيه.';
 function dlgPeopleHTML(list){
   if (!list || !list.length) return '<span class="sub">لا أحد</span>';
@@ -2254,7 +2254,7 @@ function navItems(){
   if (can('exceptions.view')) items.push({ id:'exceptions', t:'الاستثناءات', ic:'🚩' });
   if (own || B().canPReports) items.push({ id:'reports', t:'تقارير الإنتاج', ic:'📑' });   // حسب صلاحية «تقارير الإنتاج»
   if (B().canQReports) items.push({ id:'qreports', t:'تقارير الجودة', ic:'🧾' });   // تقارير الجودة: المسؤول ومشرف الجودة
-  if (own) items.push({ id:'mailrep', t:'التقرير بالبريد', ic:'📨' });
+  if (own || B().canRecip) items.push({ id:'mailrep', t:'التقرير بالبريد', ic:'📨' });   // غير المسؤول: يحدد مستلمي نطاقه فقط
   items.push({ id:'roles', t:'الهيكل والصلاحيات', ic:'🛡️' });
   if (r === 'مدير') items.push({ id:'settings', t:'الإعدادات', ic:'⚙️' });
   return items;
@@ -5266,7 +5266,7 @@ function leaveDecideUI(r, dec){
 VIEWS.handover = function(){
   var v = $('view'), day = S.params.day || today();
   if (!isMgr() && !can('summary.send')){ v.innerHTML = emptyHTML('ملخص اليوم غير متاح لمنصبك', 'راجع صلاحيات منصبك من «الهيكل والصلاحيات».'); return; }
-  v.innerHTML = '<div class="row"><div><h1 class="page">📝 ملخص اليوم</h1><p class="sub">' + (isEng() ? 'كل ما جرى في اليوم، يُحسب تلقائيًا من السجلات، ويرسله المشرف إليك إشعارًا وبريدًا (وإن لم يرسله أحد يُرسل تلقائيًا في نهاية اليوم)' : (isOwner() ? 'كل ما جرى في اليوم، يُحسب تلقائيًا من السجلات، ويُرسل إشعارًا وبريدًا إلى من تختارهم في «👥 المستلمون» (وإن لم يرسله أحد يُرسل تلقائيًا في نهاية اليوم)' : 'كل ما جرى في اليوم، يُحسب تلقائيًا من السجلات، ويُرسل إلى المهندس المسؤول إشعارًا وبريدًا (وإن لم يرسله أحد يُرسل تلقائيًا في نهاية اليوم)')) + '</p></div>' + (isOwner() ? '<button class="btn" id="dsRecip">👥 المستلمون</button>' : '') + '</div>' +
+  v.innerHTML = '<div class="row"><div><h1 class="page">📝 ملخص اليوم</h1><p class="sub">' + ((isOwner() || B().canRecip) ? 'كل ما جرى في اليوم، يُحسب تلقائيًا من السجلات، ويُرسل إشعارًا وبريدًا إلى من يُختارون في «👥 المستلمون» (' + (isOwner() ? 'تحدد الجميع' : 'تحدد نفسك ومن تحتك في الهيكل') + '، وإن لم يرسله أحد يُرسل تلقائيًا في نهاية اليوم)' : 'كل ما جرى في اليوم، يُحسب تلقائيًا من السجلات، ويُرسل إشعارًا وبريدًا إلى المستلمين المحددين (وإن لم يرسله أحد يُرسل تلقائيًا في نهاية اليوم)') + '</p></div>' + ((isOwner() || B().canRecip) ? '<button class="btn" id="dsRecip">👥 المستلمون</button>' : '') + '</div>' +
     '<div class="filters"><div class="f">اليوم<input type="date" id="dsDay" value="' + day + '"></div><button class="btn" id="dsPrev">◀ اليوم السابق</button><button class="btn" id="dsToday">اليوم</button></div>' +
     '<div id="dsBody">' + loadingHTML('بحسب ملخص اليوم...') + '</div><div class="sec-title"><h2>الملخصات المرسلة</h2></div><div id="dsList">' + loadingHTML() + '</div>';
   var again = function(d){ go('handover', { day: d }, true); };
@@ -5852,7 +5852,13 @@ function rpReviewRender(r){
 
 /* ---------- 10) التقرير الأسبوعي / الشهري بالبريد ---------- */
 VIEWS.mailrep = function(){
-  if (!isOwner()){ $('view').innerHTML = emptyHTML('هذه الصفحة للمسؤول فقط', ''); return; }
+  if (!isOwner() && !B().canRecip){ $('view').innerHTML = emptyHTML('هذه الصفحة للمشرف فمن فوقه في الهيكل', ''); return; }
+  if (!isOwner()){   // المشرف والمهندس ومن فوقهما: تحديد مستلمي التقارير في نطاقه فقط (المعاينة والإرسال اليدوي للمسؤول)
+    $('view').innerHTML = '<div class="row"><div><h1 class="page">📨 التقرير بالبريد</h1><p class="sub">تقارير الإنتاج والجودة اليومية والأسبوعية والشهرية تصل ملف PDF على البريد إلى من يُختارون لكل تقرير</p></div><button class="btn" id="mrRecip">👥 مستلمو التقارير</button></div>' +
+      '<div class="note">⏰ <b>يُرسل تلقائيًا:</b> اليومي كل يوم عمل الساعة 6 مساءً، والأسبوعي كل أحد الساعة 8 صباحًا، والشهري أول كل شهر.<br>👥 من «مستلمو التقارير» تحدد من يصله كل تقرير <b>منك ومن تحتك في الهيكل فقط</b>، ويبقى غيرهم كما حددهم مسؤول المنظومة. ويصل المشرف والمهندس جزء إدارته (الإنتاج أو الجودة)، ويصل رئيس القسم ومن فوقه التقرير كاملًا.</div>';
+    $('mrRecip').onclick = function(){ openRecipModal('daily'); };
+    return;
+  }
   var p = S.params, to = p.to || addDays(today(), -1), from = p.from || addDays(to, -6);
   var lastMonthEnd = addDays(today().slice(0, 8) + '01', -1), lastMonthStart = lastMonthEnd.slice(0, 8) + '01';
   var lastW = addDays(today(), -1);
@@ -5861,7 +5867,7 @@ VIEWS.mailrep = function(){
       '<button class="btn primary" data-mrq="d">📅 تقرير اليوم</button><button class="btn primary" data-mrq="w">🗓️ الأسبوع الماضي</button><button class="btn primary" data-mrq="m">📆 الشهر الماضي</button></div></div>' +
     '<div class="filters"><div class="f">من<input type="date" id="mrF" value="' + from + '"></div><div class="f">إلى<input type="date" id="mrT" value="' + to + '"></div>' +
     '<button class="btn" id="mrD">اليوم</button><button class="btn" id="mrW">الأسبوع الماضي</button><button class="btn" id="mrM">الشهر الماضي</button><button class="btn" id="mrGo">معاينة</button></div>' +
-    '<div class="note" style="margin-bottom:12px">⏰ <b>يُرسل تلقائيًا:</b> اليومي كل يوم عمل الساعة 6 مساءً، والأسبوعي كل أحد الساعة 8 صباحًا، والشهري أول كل شهر (بعد تشغيل <bdi dir="ltr">setupTriggers</bdi> مرة واحدة من محرر Apps Script). ولا يصل كل تقرير إلا إلى من تختارهم له من «👥 مستلمو التقارير» (وتُحفظ في ورقة «مستلمو التقارير» بملف الإعدادات: عمود لكل تقرير)، ويصل المهندس تقرير إدارته فقط (مهندس الإنتاج: أفراد الإنتاج دون الجودة، ومهندس الجودة: أفراد الجودة)، ويصل غيرهم التقرير كاملًا.</div>' +
+    '<div class="note" style="margin-bottom:12px">⏰ <b>يُرسل تلقائيًا:</b> اليومي كل يوم عمل الساعة 6 مساءً، والأسبوعي كل أحد الساعة 8 صباحًا، والشهري أول كل شهر (بعد تشغيل <bdi dir="ltr">setupTriggers</bdi> مرة واحدة من محرر Apps Script). ولا يصل كل تقرير إلا إلى من تختارهم له من «👥 مستلمو التقارير» (وتُحفظ في ورقة «مستلمو التقارير» بملف الإعدادات: عمود لكل تقرير)، ويحدد كل مشرف ومهندس مستلمي نطاقه (نفسه ومن تحته)، ويصل المشرف والمهندس جزء إدارته فقط (الإنتاج: أفراد الإنتاج دون الجودة، والجودة: أفراد الجودة)، ويصل رئيس القسم ومن فوقه والبريد الخارجي التقرير كاملًا.</div>' +
     '<div id="mrBody">' + loadingHTML() + '</div>';
   var again = function(f, t){ go('mailrep', { from: f, to: t }, true); };
   $('mrRecip').onclick = function(){ openRecipModal(from === to ? 'daily' : 'weekly', function(){ again(from, to); }); };
@@ -5885,7 +5891,7 @@ VIEWS.mailrep = function(){
   }).catch(function(e){ $('mrBody').innerHTML = emptyHTML('تعذّر إعداد التقرير', e.message); });
 };
 
-/* ---------- مستلمو التقارير (للمسؤول): عمود لكل تقرير في ورقة «مستلمو التقارير» ---------- */
+/* ---------- مستلمو التقارير: عمود لكل تقرير في ورقة «مستلمو التقارير» — المسؤول للجميع، والمشرف فمن فوقه لنفسه ولمن تحته ---------- */
 var RECIP = null;
 function openRecipModal(tab, after){
   openModal('👥 مستلمو التقارير', loadingHTML(), '<button class="btn primary" id="rcSave" disabled>💾 احفظ المستلمين</button><button class="btn" id="rcCancel">إلغاء</button>');
@@ -5908,11 +5914,12 @@ function recipKeep(){
   var known = {};
   RECIP.d.people.forEach(function(p){ known[p.email] = 1; });
   var picked = Array.prototype.map.call(document.querySelectorAll('#rcBody .rc-i input:checked'), function(i){ return i.value; });
-  var extra = ($('rcExtra') ? $('rcExtra').value : '').split(/[\s,،;]+/).map(function(e){ return e.toLowerCase().trim(); }).filter(function(e){ return e && !known[e]; });
+  var extra = (RECIP.d.canExtra !== false && $('rcExtra') ? $('rcExtra').value : '').split(/[\s,،;]+/).map(function(e){ return e.toLowerCase().trim(); }).filter(function(e){ return e && !known[e]; });
   RECIP.lists[RECIP.tab] = picked.concat(extra).filter(function(e, i, a){ return a.indexOf(e) === i; });
 }
 function recipPaint(){
-  var d = RECIP.d, k = RECIP.tab, sel = RECIP.lists[k] || [], ex = d.excluded || [];
+  var d = RECIP.d, k = RECIP.tab, sel = RECIP.lists[k] || [], ex = d.excluded || [], canX = d.canExtra !== false;
+  var outN = function(key){ var r = d.reports.filter(function(x){ return x.key === key; })[0]; return r && r.outside || 0; };
   var part = { all: 'يصله التقرير كاملًا', prod: 'يصله جزء الإنتاج', quality: 'يصله جزء الجودة' };
   var person = function(p){
     var on = sel.indexOf(p.email) >= 0 && !p.excluded;
@@ -5921,18 +5928,19 @@ function recipPaint(){
   };
   var side = function(sd, title){ var ps = d.people.filter(function(p){ return p.side === sd; }); return ps.length ? '<div class="rc-side">' + title + ' (' + ps.length + ')</div><div class="rc-list">' + ps.map(person).join('') + '</div>' : ''; };
   var known = {}; d.people.forEach(function(p){ known[p.email] = 1; });
-  var extra = sel.filter(function(e){ return !known[e]; });
+  var extra = canX ? sel.filter(function(e){ return !known[e]; }) : [];
   var title = d.reports.filter(function(r){ return r.key === k; })[0].title;
-  $('rcBody').innerHTML = '<div class="rc-tabs">' + d.reports.map(function(r){ var n = (RECIP.lists[r.key] || []).filter(function(e){ return ex.indexOf(e) < 0; }).length; return '<button type="button" class="chip' + (r.key === k ? ' on' : '') + '" data-rctab="' + r.key + '">' + esc(r.title) + ' (' + n + ')</button>'; }).join('') + '</div>' +
-    '<div class="note">اختر من يصله «' + esc(title) + '». ولا يصل إلا إلى من تختاره هنا' + (k === 'summary' ? ' (بريدًا وإشعارًا على الهاتف).' : '، ويصل المهندس جزء إدارته فقط.') + '</div>' +
+  $('rcBody').innerHTML = '<div class="rc-tabs">' + d.reports.map(function(r){ var n = (RECIP.lists[r.key] || []).filter(function(e){ return ex.indexOf(e) < 0; }).length + outN(r.key); return '<button type="button" class="chip' + (r.key === k ? ' on' : '') + '" data-rctab="' + r.key + '">' + esc(r.title) + ' (' + n + ')</button>'; }).join('') + '</div>' +
+    '<div class="note">اختر من يصله «' + esc(title) + '». ولا يصل إلا إلى من يُختار هنا' + (k === 'summary' ? ' (بريدًا وإشعارًا على الهاتف).' : '، ويصل المشرف والمهندس جزء إدارته فقط، ورئيس القسم ومن فوقه التقرير كاملًا.') + '</div>' +
+    (d.scoped ? '<div class="sub" style="margin-top:6px">🛡️ يظهر هنا أنت ومن تحتك في الهيكل فقط' + (outN(k) ? '، ويصل هذا التقرير أيضًا ' + outN(k) + ' من خارج نطاقك يحددهم من فوقك' : '') + '.</div>' : '') +
     '<div class="pp-h" style="margin-top:8px"><button type="button" class="btn sm" id="rcAll">الكل</button><button type="button" class="btn sm" id="rcNone">لا أحد</button></div>' +
     side('prod', '🏭 الإنتاج') + side('quality', '🔎 الجودة') +
-    '<div class="fld full" style="margin-top:10px"><label for="rcExtra">بريد إضافي من خارج المنصة (افصل بينها بفاصلة)</label><input id="rcExtra" dir="ltr" value="' + esc(extra.join(', ')) + '"></div>' +
-    (ex.length ? '<div class="sub" style="margin-top:6px">الموقوف عنهم كل التقارير يُحدَّدون في إعداد <bdi dir="ltr">REPORT_EXCLUDE</bdi> بورقة الإعدادات.</div>' : '') +
+ (canX ? '<div class="fld full" style="margin-top:10px"><label for="rcExtra">بريد إضافي من خارج المنصة (افصل بينها بفاصلة)</label><input id="rcExtra" dir="ltr" value="' + esc(extra.join(', ')) + '"></div>' : '') +
+    (ex.length && !d.scoped ? '<div class="sub" style="margin-top:6px">الموقوف عنهم كل التقارير يُحدَّدون في إعداد <bdi dir="ltr">REPORT_EXCLUDE</bdi> بورقة الإعدادات.</div>' : '') +
     '<div id="rcWarn" class="rc-warn"></div>';
-  var warn = function(){ var n = document.querySelectorAll('#rcBody .rc-i input:checked').length + ($('rcExtra').value.trim() ? 1 : 0); $('rcWarn').innerHTML = n ? '' : '<div class="note">⚠️ لن يُرسل هذا التقرير إلى أحد ما دامت القائمة فارغة.</div>'; };
+  var warn = function(){ var n = document.querySelectorAll('#rcBody .rc-i input:checked').length + ($('rcExtra') && $('rcExtra').value.trim() ? 1 : 0) + outN(k); $('rcWarn').innerHTML = n ? '' : '<div class="note">⚠️ لن يُرسل هذا التقرير إلى أحد ما دامت القائمة فارغة.</div>'; };
   Array.prototype.forEach.call(document.querySelectorAll('#rcBody .rc-i input'), function(i){ i.onchange = function(){ i.parentNode.classList.toggle('on', i.checked); warn(); }; });
-  $('rcExtra').oninput = warn;
+  if ($('rcExtra')) $('rcExtra').oninput = warn;
   $('rcAll').onclick = function(){ Array.prototype.forEach.call(document.querySelectorAll('#rcBody .rc-i input:not([disabled])'), function(i){ i.checked = true; i.parentNode.classList.add('on'); }); warn(); };
   $('rcNone').onclick = function(){ Array.prototype.forEach.call(document.querySelectorAll('#rcBody .rc-i input'), function(i){ i.checked = false; i.parentNode.classList.remove('on'); }); warn(); };
   Array.prototype.forEach.call(document.querySelectorAll('[data-rctab]'), function(b){ b.onclick = function(){ recipKeep(); RECIP.tab = b.dataset.rctab; recipPaint(); }; });
@@ -6354,7 +6362,7 @@ if (!window.NERIC_API || /PASTE/.test(window.NERIC_API)) {
   if (window.matchMedia) try { matchMedia('(prefers-color-scheme: dark)').addEventListener('change', sync); } catch(e){}
 })();
 /* التثبيت والعمل من غير نت: الـ Service Worker بيحفظ شكل التطبيق، والبيانات دايمًا من السيرفر */
-if ('serviceWorker' in navigator) window.addEventListener('load', function(){ navigator.serviceWorker.register('sw.js?v=202612160640').catch(function(){}); });
+if ('serviceWorker' in navigator) window.addEventListener('load', function(){ navigator.serviceWorker.register('sw.js?v=202612160750').catch(function(){}); });
 </script>
 </body>
 </html>
