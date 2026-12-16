@@ -11,7 +11,7 @@
 <meta name="apple-mobile-web-app-title" content="NERIC">
 <link rel="apple-touch-icon" href="apple-touch-icon-v2.png">
 <link rel="icon" type="image/png" href="icon-192-v2.png">
-<script src="config.js?v=202612160750"></script>
+<script src="config.js?v=202612170100"></script>
 <title>NERIC</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
@@ -2137,7 +2137,7 @@ function dlgChipHTML(){
     '<i aria-hidden="true">🤝</i><span>' + esc(t) + '</span>' +
     (c.canDelegate && by.length ? '<b class="r-dlg-n" title="أُسند إليّ الاعتماد من ' + by.length + '">' + by.length + '</b>' : '') + '</button>';
 }
-var UI_VER = '2026.12.16-ي';   // رقم إصدار الواجهة: يظهر أسفل القائمة الجانبية للتأكد من أن النسخة المنشورة هي الأحدث
+var UI_VER = '2026.12.17-ك';   // رقم إصدار الواجهة: يظهر أسفل القائمة الجانبية للتأكد من أن النسخة المنشورة هي الأحدث
 var DLG_HELP = 'يظهر في القائمة كل من هم تحتك في التسلسل الإداري، ومنهم الفنيون، ومن يماثلك في المنصب والقسم. يعتمد المُسنَد إليه الطلبات التي تصل إليك مدة الإسناد، وتبقى أنت قادرًا على اعتمادها، ولا يعتمد أحد طلبه هو. اترك التاريخ فارغًا ليستمر الإسناد حتى تلغيه.';
 function dlgPeopleHTML(list){
   if (!list || !list.length) return '<span class="sub">لا أحد</span>';
@@ -2216,6 +2216,10 @@ function scopeOf(k){ return isOwner() ? 'all' : (myPerms()[k] || ''); }
 function scopeAtLeast(k, s){ return (SC_RANK[scopeOf(k)] || 0) >= SC_RANK[s]; }
 function seesAll(){ return isOwner() || !!(S.boot && S.boot.seesAll); }
 function inAttMng(email){ return ((S.boot && S.boot.attMng) || []).indexOf(email) >= 0; }
+/** من أسندوا إليّ اعتمادهم الآن (إسناد ساري) — إصدار 2026.12.17-ك */
+function dlgBy(){ return (S.boot && S.boot.chain && S.boot.chain.delegators) || []; }
+/** أدير حضور غيري؟ (بمنصبي أو بالإسناد) — من قائمة الخادم */
+function mngOthersAtt(){ var me = S.boot && S.boot.me ? S.boot.me.email : ''; return ((S.boot && S.boot.attMng) || []).some(function(e){ return e !== me; }); }
 /* سلسلة الرؤساء: الخادم يرسل من أعتمد لهم ومن هم تحتي، والأزرار تُعرض منها فقط (حتى لمسؤول المنظومة) */
 function inAttAppr(email){ return ((S.boot && S.boot.attAppr) || []).indexOf(email) >= 0; }
 function isBelow(email){ return ((S.boot && S.boot.below) || []).indexOf(String(email || '').toLowerCase()) >= 0; }
@@ -3235,7 +3239,7 @@ VIEWS.issue = function(){ listView('issue', { title:'المشكلات', sub:'م�
 
 /* ---------- الحضور ---------- */
 VIEWS.att = function(){
-  var v = $('view'), p = S.params, own = isOwner(), qm = !own && isQM(), eng = !own && isEng(), team = !own && !qm && (isMgr() || (!eng && (B().attAppr || []).length > 0)), amg = own || qm || scopeAtLeast('att.manage', 'team');
+  var v = $('view'), p = S.params, own = isOwner(), qm = !own && isQM(), eng = !own && isEng(), dlg = !own && dlgBy().length > 0, team = !own && !qm && (isMgr() || dlg || (!eng && (B().attAppr || []).length > 0)), amg = own || qm || scopeAtLeast('att.manage', 'team') || mngOthersAtt();
   var mode = p.mode === 'month' ? 'month' : 'day';
   var day = p.day || today();
   var month = p.month || today().slice(0, 7);
@@ -3246,9 +3250,10 @@ VIEWS.att = function(){
     from = month + '-01'; to = month + '-' + p2(last); label = 'شهر ' + month;
   } else { from = to = day; label = day === today() ? 'اليوم' : 'يوم ' + day; }
   var techs = team ? attSeeList() : (B().people || []).filter(function(x){ return x.role !== 'مشاهد' && (!qm || x.isQ || x.email === B().me.email); });
-  var allLbl = qm ? 'الكل (فنيو الجودة)' : eng ? 'الكل (' + (B().side === 'quality' ? 'إدارة الجودة' : 'إدارة الإنتاج') + ')' : team ? 'الكل (فريقك)' : 'الكل';
+  var allLbl = qm ? 'الكل (فنيو الجودة)' : (dlg && !isMgr() && !eng) ? 'الكل (بالإسناد)' : eng ? 'الكل (' + (B().side === 'quality' ? 'إدارة الجودة' : 'إدارة الإنتاج') + ')' : team ? 'الكل (فريقك)' : 'الكل';
   v.innerHTML = '<div class="row"><div><h1 class="page">الحضور</h1><p class="sub">' + (own ? 'حضور الفريق كله — اختر يومًا أو شهرًا، وفنيًّا معيّنًا أو الجميع' : qm ? 'حضورك وحضور من هم تحتك في الجودة — اختر يومًا أو شهرًا، وفنيًّا معيّنًا أو الجميع' :
       eng ? 'حضور كل ' + (B().side === 'quality' ? 'إدارة الجودة' : 'إدارة الإنتاج') + ' (للاطلاع، والاعتماد لمن هم تحتك مباشرة) — ويمكنك تعديل حضورك أو تسجيل أيام سابقة' :
+      (dlg && !isMgr() && !eng) ? 'حضور الفريق بالإسناد نيابةً عن ' + dlgBy().map(function(x){ return x.name; }).join(' و') + ': تسجيل الحضور وتعديله واعتماده' + (dlgBy().some(function(x){ return x.until; }) ? ' حتى ' + dlgBy().map(function(x){ return x.until; }).filter(Boolean)[0] : '') + '. حضورك أنت يعتمده رئيسك المباشر.' :
       team ? (amg ? 'حضور فريقك: تسجيل الحضور وتعديله واعتماده لمن هم تحتك مباشرة' : 'حضور فريقك كله (للاطلاع فقط) — التعديل لرئيس صاحب السجل') : 'حضورك وانصرافك أنت فقط — أي يوم أو أي شهر سابق') + '</p></div><span class="sp"></span>' +
     (amg ? '<button class="btn primary" id="addAtt">+ تسجيل لفني</button>' : eng ? '<button class="btn primary" id="addAtt">+ تسجيل يوم لي</button>' : '') + '</div>' +
     (function(){ var pp = who ? ((B().people || []).filter(function(x){ return x.email === who; })[0] || (who === B().me.email ? B().me : null)) : null;
@@ -6362,7 +6367,7 @@ if (!window.NERIC_API || /PASTE/.test(window.NERIC_API)) {
   if (window.matchMedia) try { matchMedia('(prefers-color-scheme: dark)').addEventListener('change', sync); } catch(e){}
 })();
 /* التثبيت والعمل من غير نت: الـ Service Worker بيحفظ شكل التطبيق، والبيانات دايمًا من السيرفر */
-if ('serviceWorker' in navigator) window.addEventListener('load', function(){ navigator.serviceWorker.register('sw.js?v=202612160750').catch(function(){}); });
+if ('serviceWorker' in navigator) window.addEventListener('load', function(){ navigator.serviceWorker.register('sw.js?v=202612170100').catch(function(){}); });
 </script>
 </body>
 </html>
