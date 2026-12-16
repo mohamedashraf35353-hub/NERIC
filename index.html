@@ -11,7 +11,7 @@
 <meta name="apple-mobile-web-app-title" content="NERIC">
 <link rel="apple-touch-icon" href="apple-touch-icon-v2.png">
 <link rel="icon" type="image/png" href="icon-192-v2.png">
-<script src="config.js?v=202612160530"></script>
+<script src="config.js?v=202612160545"></script>
 <title>NERIC</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
@@ -2125,7 +2125,7 @@ function dlgChipHTML(){
     '<i aria-hidden="true">🤝</i><span>' + esc(t) + '</span>' +
     (c.canDelegate && by.length ? '<b class="r-dlg-n" title="أُسند إليّ الاعتماد من ' + by.length + '">' + by.length + '</b>' : '') + '</button>';
 }
-var UI_VER = '2026.12.16-ز';   // رقم إصدار الواجهة: يظهر أسفل القائمة الجانبية للتأكد من أن النسخة المنشورة هي الأحدث
+var UI_VER = '2026.12.16-ح';   // رقم إصدار الواجهة: يظهر أسفل القائمة الجانبية للتأكد من أن النسخة المنشورة هي الأحدث
 var DLG_HELP = 'يظهر في القائمة كل من هم تحتك في التسلسل الإداري، ومنهم الفنيون، ومن يماثلك في المنصب والقسم. يعتمد المُسنَد إليه الطلبات التي تصل إليك مدة الإسناد، وتبقى أنت قادرًا على اعتمادها، ولا يعتمد أحد طلبه هو. اترك التاريخ فارغًا ليستمر الإسناد حتى تلغيه.';
 function dlgPeopleHTML(list){
   if (!list || !list.length) return '<span class="sub">لا أحد</span>';
@@ -5843,12 +5843,12 @@ VIEWS.mailrep = function(){
   var p = S.params, to = p.to || addDays(today(), -1), from = p.from || addDays(to, -6);
   var lastMonthEnd = addDays(today().slice(0, 8) + '01', -1), lastMonthStart = lastMonthEnd.slice(0, 8) + '01';
   var lastW = addDays(today(), -1);
-  $('view').innerHTML = '<div class="row"><div><h1 class="page">📨 التقرير بالبريد</h1><p class="sub">الإنتاج والجودة والتوقفات والحضور، ومهام الأفراد اليومية، والتقييم المقترح، والخامات والسلامة، ويصل ملف PDF على البريد إليك، ويصل التقرير الشهري إلى المهندسين أيضًا</p></div></div>' +
+  $('view').innerHTML = '<div class="row"><div><h1 class="page">📨 التقرير بالبريد</h1><p class="sub">الإنتاج والجودة والتوقفات والحضور، ومهام الأفراد اليومية، والتقييم المقترح، والخامات والسلامة، ويصل ملف PDF على البريد إليك وإلى المهندسين</p></div></div>' +
     '<div class="card mr-quick"><b>📨 أرسل الآن بضغطة زر</b><div class="row" style="margin-top:10px">' +
       '<button class="btn primary" data-mrq="d">📅 تقرير اليوم</button><button class="btn primary" data-mrq="w">🗓️ الأسبوع الماضي</button><button class="btn primary" data-mrq="m">📆 الشهر الماضي</button></div></div>' +
     '<div class="filters"><div class="f">من<input type="date" id="mrF" value="' + from + '"></div><div class="f">إلى<input type="date" id="mrT" value="' + to + '"></div>' +
     '<button class="btn" id="mrD">اليوم</button><button class="btn" id="mrW">الأسبوع الماضي</button><button class="btn" id="mrM">الشهر الماضي</button><button class="btn" id="mrGo">معاينة</button></div>' +
-    '<div class="note" style="margin-bottom:12px">⏰ <b>يُرسل تلقائيًا:</b> اليومي كل يوم عمل الساعة 6 مساءً، والأسبوعي كل أحد الساعة 8 صباحًا، والشهري أول كل شهر (بعد تشغيل <bdi dir="ltr">setupTriggers</bdi> مرة واحدة من محرر Apps Script). ويصلك اليومي والأسبوعي وحدك، ويصلك الشهري كاملًا ويصل كل مهندس تقرير إدارته فقط (مهندس الإنتاج: أفراد الإنتاج فقط دون الجودة)، وإن أردت أن يصل الشهري إلى غيرهم فاكتب بريده في الإعدادات (REPORT_EMAILS).</div>' +
+    '<div class="note" style="margin-bottom:12px">⏰ <b>يُرسل تلقائيًا:</b> اليومي كل يوم عمل الساعة 6 مساءً، والأسبوعي كل أحد الساعة 8 صباحًا، والشهري أول كل شهر (بعد تشغيل <bdi dir="ltr">setupTriggers</bdi> مرة واحدة من محرر Apps Script). ويصلك كاملًا، ويصل كل مهندس تقرير إدارته فقط (مهندس الإنتاج: أفراد الإنتاج فقط دون الجودة)، وإن أردت أن يصل إلى غيرهم فاكتب بريده في الإعدادات (REPORT_EMAILS)، وإن أردت إيقاف اليومي والأسبوعي وملخص اليوم عن أحد فاكتب بريده في (REPORT_EXCLUDE).</div>' +
     '<div id="mrBody">' + loadingHTML() + '</div>';
   var again = function(f, t){ go('mailrep', { from: f, to: t }, true); };
   $('mrGo').onclick = function(){ again($('mrF').value, $('mrT').value); };
@@ -6286,7 +6286,7 @@ if (!window.NERIC_API || /PASTE/.test(window.NERIC_API)) {
   if (window.matchMedia) try { matchMedia('(prefers-color-scheme: dark)').addEventListener('change', sync); } catch(e){}
 })();
 /* التثبيت والعمل من غير نت: الـ Service Worker بيحفظ شكل التطبيق، والبيانات دايمًا من السيرفر */
-if ('serviceWorker' in navigator) window.addEventListener('load', function(){ navigator.serviceWorker.register('sw.js?v=202612160530').catch(function(){}); });
+if ('serviceWorker' in navigator) window.addEventListener('load', function(){ navigator.serviceWorker.register('sw.js?v=202612160545').catch(function(){}); });
 </script>
 </body>
 </html>
