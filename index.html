@@ -11,7 +11,7 @@
 <meta name="apple-mobile-web-app-title" content="NERIC">
 <link rel="apple-touch-icon" href="apple-touch-icon-v2.png">
 <link rel="icon" type="image/png" href="icon-192-v2.png">
-<script src="config.js?v=202612160545"></script>
+<script src="config.js?v=202612160640"></script>
 <title>NERIC</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
@@ -1486,6 +1486,18 @@ table.sk tbody th{text-align:start;position:sticky;inset-inline-start:0;backgrou
 .pp-i .cav.sm{width:30px!important;height:30px!important;flex-basis:30px!important;font-size:13px!important}
 .pp-i span{display:flex;flex-direction:column;min-width:0}
 .pp-i b{font-size:13px}.pp-i small{font-size:11px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+/* مستلمو التقارير (إصدار 2026.12.16-ط) */
+.rc-tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px;justify-content:center}
+.rc-tabs .chip{cursor:pointer;border:1.5px solid var(--line);padding:6px 12px;font-size:13px}
+.rc-tabs .chip.on{background:var(--work);color:#fff;border-color:var(--work)}
+.rc-side{margin:10px 0 6px;font-weight:700;font-size:13px;color:var(--muted);text-align:center}
+.rc-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:6px}
+.rc-i{display:flex!important;align-items:center;gap:8px;padding:6px 8px;border:1.5px solid var(--line);border-radius:12px;cursor:pointer;margin:0!important;font-weight:600}
+.rc-i.on{border-color:var(--work)}.rc-i.off{opacity:.55;cursor:not-allowed}
+.rc-i input{width:auto;margin:0}
+.rc-i span{display:flex;flex-direction:column;min-width:0}
+.rc-i b{font-size:13px}.rc-i small{font-size:11px;color:var(--muted)}
+.rc-warn{margin-top:10px}
 .pp-i.on{border-color:var(--work);background:color-mix(in srgb,var(--work) 9%,var(--card))}
 .tk{border-inline-start:4px solid var(--blue)}
 .tk-late{border-inline-start-color:var(--red)}
@@ -2125,7 +2137,7 @@ function dlgChipHTML(){
     '<i aria-hidden="true">🤝</i><span>' + esc(t) + '</span>' +
     (c.canDelegate && by.length ? '<b class="r-dlg-n" title="أُسند إليّ الاعتماد من ' + by.length + '">' + by.length + '</b>' : '') + '</button>';
 }
-var UI_VER = '2026.12.16-ح';   // رقم إصدار الواجهة: يظهر أسفل القائمة الجانبية للتأكد من أن النسخة المنشورة هي الأحدث
+var UI_VER = '2026.12.16-ط';   // رقم إصدار الواجهة: يظهر أسفل القائمة الجانبية للتأكد من أن النسخة المنشورة هي الأحدث
 var DLG_HELP = 'يظهر في القائمة كل من هم تحتك في التسلسل الإداري، ومنهم الفنيون، ومن يماثلك في المنصب والقسم. يعتمد المُسنَد إليه الطلبات التي تصل إليك مدة الإسناد، وتبقى أنت قادرًا على اعتمادها، ولا يعتمد أحد طلبه هو. اترك التاريخ فارغًا ليستمر الإسناد حتى تلغيه.';
 function dlgPeopleHTML(list){
   if (!list || !list.length) return '<span class="sub">لا أحد</span>';
@@ -5254,10 +5266,11 @@ function leaveDecideUI(r, dec){
 VIEWS.handover = function(){
   var v = $('view'), day = S.params.day || today();
   if (!isMgr() && !can('summary.send')){ v.innerHTML = emptyHTML('ملخص اليوم غير متاح لمنصبك', 'راجع صلاحيات منصبك من «الهيكل والصلاحيات».'); return; }
-  v.innerHTML = '<div class="row"><div><h1 class="page">📝 ملخص اليوم</h1><p class="sub">' + (isEng() ? 'كل ما جرى في اليوم، يُحسب تلقائيًا من السجلات، ويرسله المشرف إليك إشعارًا وبريدًا (وإن لم يرسله أحد يُرسل تلقائيًا في نهاية اليوم)' : 'كل ما جرى في اليوم، يُحسب تلقائيًا من السجلات، ويُرسل إلى المهندس المسؤول إشعارًا وبريدًا (وإن لم يرسله أحد يُرسل تلقائيًا في نهاية اليوم)') + '</p></div></div>' +
+  v.innerHTML = '<div class="row"><div><h1 class="page">📝 ملخص اليوم</h1><p class="sub">' + (isEng() ? 'كل ما جرى في اليوم، يُحسب تلقائيًا من السجلات، ويرسله المشرف إليك إشعارًا وبريدًا (وإن لم يرسله أحد يُرسل تلقائيًا في نهاية اليوم)' : (isOwner() ? 'كل ما جرى في اليوم، يُحسب تلقائيًا من السجلات، ويُرسل إشعارًا وبريدًا إلى من تختارهم في «👥 المستلمون» (وإن لم يرسله أحد يُرسل تلقائيًا في نهاية اليوم)' : 'كل ما جرى في اليوم، يُحسب تلقائيًا من السجلات، ويُرسل إلى المهندس المسؤول إشعارًا وبريدًا (وإن لم يرسله أحد يُرسل تلقائيًا في نهاية اليوم)')) + '</p></div>' + (isOwner() ? '<button class="btn" id="dsRecip">👥 المستلمون</button>' : '') + '</div>' +
     '<div class="filters"><div class="f">اليوم<input type="date" id="dsDay" value="' + day + '"></div><button class="btn" id="dsPrev">◀ اليوم السابق</button><button class="btn" id="dsToday">اليوم</button></div>' +
     '<div id="dsBody">' + loadingHTML('بحسب ملخص اليوم...') + '</div><div class="sec-title"><h2>الملخصات المرسلة</h2></div><div id="dsList">' + loadingHTML() + '</div>';
   var again = function(d){ go('handover', { day: d }, true); };
+  if ($('dsRecip')) $('dsRecip').onclick = function(){ openRecipModal('summary', function(){ again(day); }); };
   $('dsDay').onchange = function(){ again(this.value); }; $('dsPrev').onclick = function(){ again(addDays(day, -1)); }; $('dsToday').onclick = function(){ again(today()); };
   call('handoverCalc', { date: day }).then(function(x){
     var l = x.lists, pctT = x.tasksTotal ? Math.round(x.tasksDone / x.tasksTotal * 100) : null, att = x.present + x.late;
@@ -5280,7 +5293,7 @@ VIEWS.handover = function(){
       '<div class="card ds-send"><div class="form"><div class="fld full"><label for="dsPend">المطلوب غدًا (كُتب تلقائيًا من الأعمال المفتوحة، فعدّله كما تشاء)</label><textarea id="dsPend" rows="6">' + esc(x.sent ? x.sent.pendingItems : x.pendingItems) + '</textarea></div>' +
       (isEng() ? '</div>' + (x.sent && x.sent.notes ? '<div class="note" style="margin-top:8px">🗒 ملاحظات المشرف: ' + esc(x.sent.notes) + '</div>' : '') + '</div>' :
       '<div class="fld full"><label for="dsNotes">ملاحظاتك للمهندس</label><textarea id="dsNotes" placeholder="أي أمر مهم جرى اليوم">' + esc(x.sent ? x.sent.notes : '') + '</textarea></div></div>' +
-      '<div id="fmsg"></div><div class="row" style="margin-top:10px"><button class="btn primary" id="dsSend">📤 ' + (x.sent ? 'أعد الإرسال (تحديث)' : 'أرسل الملخص إلى المهندس المسؤول') + '</button><span class="sub" style="margin:0">سيصل إشعار وبريد إلى: <b>' + x.to.map(esc).join('، ') + '</b></span></div></div>');
+      '<div id="fmsg"></div><div class="row" style="margin-top:10px"><button class="btn primary" id="dsSend">📤 ' + (x.sent ? 'أعد الإرسال (تحديث)' : 'أرسل الملخص') + '</button><span class="sub" style="margin:0">' + (x.to.length ? 'سيصل إشعار وبريد إلى: <b>' + x.to.map(esc).join('، ') + '</b>' : '⚠️ لم يُحدَّد أحد لاستلام ملخص اليوم' + (isOwner() ? '، فاختر المستلمين من «👥 المستلمون»' : '')) + '</span></div></div>');
     $('dsBody').innerHTML = h; animateCounts($('dsBody'));
     if ($('dsPend') && isEng()) $('dsPend').readOnly = true;
     if ($('dsSend')) $('dsSend').onclick = function(){
@@ -5843,14 +5856,15 @@ VIEWS.mailrep = function(){
   var p = S.params, to = p.to || addDays(today(), -1), from = p.from || addDays(to, -6);
   var lastMonthEnd = addDays(today().slice(0, 8) + '01', -1), lastMonthStart = lastMonthEnd.slice(0, 8) + '01';
   var lastW = addDays(today(), -1);
-  $('view').innerHTML = '<div class="row"><div><h1 class="page">📨 التقرير بالبريد</h1><p class="sub">الإنتاج والجودة والتوقفات والحضور، ومهام الأفراد اليومية، والتقييم المقترح، والخامات والسلامة، ويصل ملف PDF على البريد إليك وإلى المهندسين</p></div></div>' +
+  $('view').innerHTML = '<div class="row"><div><h1 class="page">📨 التقرير بالبريد</h1><p class="sub">الإنتاج والجودة والتوقفات والحضور، ومهام الأفراد اليومية، والتقييم المقترح، والخامات والسلامة، ويصل ملف PDF على البريد إلى من تختارهم لكل تقرير</p></div><button class="btn" id="mrRecip">👥 مستلمو التقارير</button></div>' +
     '<div class="card mr-quick"><b>📨 أرسل الآن بضغطة زر</b><div class="row" style="margin-top:10px">' +
       '<button class="btn primary" data-mrq="d">📅 تقرير اليوم</button><button class="btn primary" data-mrq="w">🗓️ الأسبوع الماضي</button><button class="btn primary" data-mrq="m">📆 الشهر الماضي</button></div></div>' +
     '<div class="filters"><div class="f">من<input type="date" id="mrF" value="' + from + '"></div><div class="f">إلى<input type="date" id="mrT" value="' + to + '"></div>' +
     '<button class="btn" id="mrD">اليوم</button><button class="btn" id="mrW">الأسبوع الماضي</button><button class="btn" id="mrM">الشهر الماضي</button><button class="btn" id="mrGo">معاينة</button></div>' +
-    '<div class="note" style="margin-bottom:12px">⏰ <b>يُرسل تلقائيًا:</b> اليومي كل يوم عمل الساعة 6 مساءً، والأسبوعي كل أحد الساعة 8 صباحًا، والشهري أول كل شهر (بعد تشغيل <bdi dir="ltr">setupTriggers</bdi> مرة واحدة من محرر Apps Script). ويصلك كاملًا، ويصل كل مهندس تقرير إدارته فقط (مهندس الإنتاج: أفراد الإنتاج فقط دون الجودة)، وإن أردت أن يصل إلى غيرهم فاكتب بريده في الإعدادات (REPORT_EMAILS)، وإن أردت إيقاف اليومي والأسبوعي وملخص اليوم عن أحد فاكتب بريده في (REPORT_EXCLUDE).</div>' +
+    '<div class="note" style="margin-bottom:12px">⏰ <b>يُرسل تلقائيًا:</b> اليومي كل يوم عمل الساعة 6 مساءً، والأسبوعي كل أحد الساعة 8 صباحًا، والشهري أول كل شهر (بعد تشغيل <bdi dir="ltr">setupTriggers</bdi> مرة واحدة من محرر Apps Script). ولا يصل كل تقرير إلا إلى من تختارهم له من «👥 مستلمو التقارير» (وتُحفظ في ورقة «مستلمو التقارير» بملف الإعدادات: عمود لكل تقرير)، ويصل المهندس تقرير إدارته فقط (مهندس الإنتاج: أفراد الإنتاج دون الجودة، ومهندس الجودة: أفراد الجودة)، ويصل غيرهم التقرير كاملًا.</div>' +
     '<div id="mrBody">' + loadingHTML() + '</div>';
   var again = function(f, t){ go('mailrep', { from: f, to: t }, true); };
+  $('mrRecip').onclick = function(){ openRecipModal(from === to ? 'daily' : 'weekly', function(){ again(from, to); }); };
   $('mrGo').onclick = function(){ again($('mrF').value, $('mrT').value); };
   $('mrD').onclick = function(){ again(today(), today()); };
   $('mrW').onclick = function(){ var t = addDays(today(), -1); again(addDays(t, -6), t); };
@@ -5863,13 +5877,67 @@ VIEWS.mailrep = function(){
   }; });
   $('mrM').onclick = function(){ again(lastMonthStart, lastMonthEnd); };
   call('reportMail', { from: from, to: to, title: from === to ? 'التقرير اليومي' : undefined }).then(function(r){
-    $('mrBody').innerHTML = '<div class="card mr-prev">' + r.html + '</div><div class="row" style="margin-top:12px"><button class="btn primary" id="mrSend">📨 أرسله الآن PDF</button><span class="sub" style="margin:0">سيصل إلى: ' + r.to.map(function(e){ return ltr(e); }).join('، ') + '</span></div>';
+    $('mrBody').innerHTML = '<div class="card mr-prev">' + r.html + '</div><div class="row" style="margin-top:12px"><button class="btn primary" id="mrSend">📨 أرسله الآن PDF</button><span class="sub" style="margin:0">' + (r.to.length ? 'سيصل إلى: ' + r.to.map(function(e){ return ltr(e); }).join('، ') : '⚠️ لم يُحدَّد أحد لاستلام هذا التقرير، فاختر المستلمين من «👥 مستلمو التقارير»') + '</span></div>';
     $('mrSend').onclick = function(){
       var b = this; b.disabled = true; b.textContent = 'جارٍ الإرسال...';
       call('reportMail', { from: from, to: to, title: from === to ? 'التقرير اليومي' : undefined, send: true }).then(function(x){ b.textContent = '✅ أُرسل'; toast('أُرسل التقرير إلى ' + x.sent.length + ' بريد', 'ok'); }).catch(function(e){ b.disabled = false; b.textContent = '📨 أرسله الآن PDF'; toast(e.message, 'err'); });
     };
   }).catch(function(e){ $('mrBody').innerHTML = emptyHTML('تعذّر إعداد التقرير', e.message); });
 };
+
+/* ---------- مستلمو التقارير (للمسؤول): عمود لكل تقرير في ورقة «مستلمو التقارير» ---------- */
+var RECIP = null;
+function openRecipModal(tab, after){
+  openModal('👥 مستلمو التقارير', loadingHTML(), '<button class="btn primary" id="rcSave" disabled>💾 احفظ المستلمين</button><button class="btn" id="rcCancel">إلغاء</button>');
+  $('rcCancel').onclick = closeModal;
+  call('recipGet', {}).then(function(d){
+    RECIP = { d: d, tab: tab || 'daily', lists: {} };
+    d.reports.forEach(function(r){ RECIP.lists[r.key] = r.emails.slice(); });
+    $('mbody').innerHTML = '<div id="rcBody"></div>';
+    $('rcSave').disabled = false;
+    $('rcSave').onclick = function(){
+      recipKeep(); var b = this; b.disabled = true; b.textContent = 'جارٍ الحفظ...';
+      call('recipSave', { lists: RECIP.lists }).then(function(){ closeModal(); toast('حُفظ مستلمو التقارير', 'ok'); if (after) after(); })
+        .catch(function(e){ b.disabled = false; b.textContent = '💾 احفظ المستلمين'; toast(e.message, 'err'); });
+    };
+    recipPaint();
+  }).catch(function(e){ if ($('mbody')) $('mbody').innerHTML = emptyHTML('تعذّر فتح قائمة المستلمين', e.message); });
+}
+function recipKeep(){
+  if (!RECIP || !$('rcBody')) return;
+  var known = {};
+  RECIP.d.people.forEach(function(p){ known[p.email] = 1; });
+  var picked = Array.prototype.map.call(document.querySelectorAll('#rcBody .rc-i input:checked'), function(i){ return i.value; });
+  var extra = ($('rcExtra') ? $('rcExtra').value : '').split(/[\s,،;]+/).map(function(e){ return e.toLowerCase().trim(); }).filter(function(e){ return e && !known[e]; });
+  RECIP.lists[RECIP.tab] = picked.concat(extra).filter(function(e, i, a){ return a.indexOf(e) === i; });
+}
+function recipPaint(){
+  var d = RECIP.d, k = RECIP.tab, sel = RECIP.lists[k] || [], ex = d.excluded || [];
+  var part = { all: 'يصله التقرير كاملًا', prod: 'يصله جزء الإنتاج', quality: 'يصله جزء الجودة' };
+  var person = function(p){
+    var on = sel.indexOf(p.email) >= 0 && !p.excluded;
+    return '<label class="rc-i' + (on ? ' on' : '') + (p.excluded ? ' off' : '') + '"><input type="checkbox" value="' + esc(p.email) + '"' + (on ? ' checked' : '') + (p.excluded ? ' disabled' : '') + '>' + avatarHTML(p.email, 'sm') +
+      '<span><b>' + esc(p.name) + '</b><small>' + esc(p.role || '') + ' — ' + (p.excluded ? 'موقوف عنه كل التقارير' : (k === 'summary' ? 'يصله الملخص' : part[p.part] || part.all)) + '</small></span></label>';
+  };
+  var side = function(sd, title){ var ps = d.people.filter(function(p){ return p.side === sd; }); return ps.length ? '<div class="rc-side">' + title + ' (' + ps.length + ')</div><div class="rc-list">' + ps.map(person).join('') + '</div>' : ''; };
+  var known = {}; d.people.forEach(function(p){ known[p.email] = 1; });
+  var extra = sel.filter(function(e){ return !known[e]; });
+  var title = d.reports.filter(function(r){ return r.key === k; })[0].title;
+  $('rcBody').innerHTML = '<div class="rc-tabs">' + d.reports.map(function(r){ var n = (RECIP.lists[r.key] || []).filter(function(e){ return ex.indexOf(e) < 0; }).length; return '<button type="button" class="chip' + (r.key === k ? ' on' : '') + '" data-rctab="' + r.key + '">' + esc(r.title) + ' (' + n + ')</button>'; }).join('') + '</div>' +
+    '<div class="note">اختر من يصله «' + esc(title) + '». ولا يصل إلا إلى من تختاره هنا' + (k === 'summary' ? ' (بريدًا وإشعارًا على الهاتف).' : '، ويصل المهندس جزء إدارته فقط.') + '</div>' +
+    '<div class="pp-h" style="margin-top:8px"><button type="button" class="btn sm" id="rcAll">الكل</button><button type="button" class="btn sm" id="rcNone">لا أحد</button></div>' +
+    side('prod', '🏭 الإنتاج') + side('quality', '🔎 الجودة') +
+    '<div class="fld full" style="margin-top:10px"><label for="rcExtra">بريد إضافي من خارج المنصة (افصل بينها بفاصلة)</label><input id="rcExtra" dir="ltr" value="' + esc(extra.join(', ')) + '"></div>' +
+    (ex.length ? '<div class="sub" style="margin-top:6px">الموقوف عنهم كل التقارير يُحدَّدون في إعداد <bdi dir="ltr">REPORT_EXCLUDE</bdi> بورقة الإعدادات.</div>' : '') +
+    '<div id="rcWarn" class="rc-warn"></div>';
+  var warn = function(){ var n = document.querySelectorAll('#rcBody .rc-i input:checked').length + ($('rcExtra').value.trim() ? 1 : 0); $('rcWarn').innerHTML = n ? '' : '<div class="note">⚠️ لن يُرسل هذا التقرير إلى أحد ما دامت القائمة فارغة.</div>'; };
+  Array.prototype.forEach.call(document.querySelectorAll('#rcBody .rc-i input'), function(i){ i.onchange = function(){ i.parentNode.classList.toggle('on', i.checked); warn(); }; });
+  $('rcExtra').oninput = warn;
+  $('rcAll').onclick = function(){ Array.prototype.forEach.call(document.querySelectorAll('#rcBody .rc-i input:not([disabled])'), function(i){ i.checked = true; i.parentNode.classList.add('on'); }); warn(); };
+  $('rcNone').onclick = function(){ Array.prototype.forEach.call(document.querySelectorAll('#rcBody .rc-i input'), function(i){ i.checked = false; i.parentNode.classList.remove('on'); }); warn(); };
+  Array.prototype.forEach.call(document.querySelectorAll('[data-rctab]'), function(b){ b.onclick = function(){ recipKeep(); RECIP.tab = b.dataset.rctab; recipPaint(); }; });
+  warn();
+}
 
 /* ---------- اختيار الناس (للمهام والاجتماعات) ---------- */
 function peoplePickHTML(people, sel){
@@ -6286,7 +6354,7 @@ if (!window.NERIC_API || /PASTE/.test(window.NERIC_API)) {
   if (window.matchMedia) try { matchMedia('(prefers-color-scheme: dark)').addEventListener('change', sync); } catch(e){}
 })();
 /* التثبيت والعمل من غير نت: الـ Service Worker بيحفظ شكل التطبيق، والبيانات دايمًا من السيرفر */
-if ('serviceWorker' in navigator) window.addEventListener('load', function(){ navigator.serviceWorker.register('sw.js?v=202612160545').catch(function(){}); });
+if ('serviceWorker' in navigator) window.addEventListener('load', function(){ navigator.serviceWorker.register('sw.js?v=202612160640').catch(function(){}); });
 </script>
 </body>
 </html>
